@@ -128,6 +128,14 @@ GLOBAL BANK ACCOUNT · Banking Interface Demonstration
 
 <script>
 let demoAccount = null;
+
+try {
+  demoAccount = JSON.parse(
+    localStorage.getItem("globalBankDemoAccount") || "null"
+  );
+} catch {
+  demoAccount = null;
+}
 let balance = 750000;
 let transactions = [];
 
@@ -162,7 +170,13 @@ return;
 }
 
 demoAccount={email:email,password:password};
-balance=750000;
+
+localStorage.setItem(
+  "globalBankDemoAccount",
+  JSON.stringify(demoAccount)
+);
+
+balance=550000;
 transactions=[];
 
 openDashboard();
