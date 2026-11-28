@@ -104,7 +104,57 @@ a{color:#65c9ff;cursor:pointer}
 <p class="muted" style="margin-top:15px">New visitor? <a id="showSignup">Create an account</a></p>
 </div>
 
-<div class="notice">
+<div class="cards">
+  <div class="card">
+    <h3>Account Information</h3>
+    <p class="muted">Account holder: Demo Customer</p>
+    <p class="muted">Account type: Demo Checking</p>
+    <p class="muted">Currency: USD</p>
+    <p class="muted">Status: Simulation</p>
+  </div>
+
+  <div class="card">
+    <h3>Simulated Transfer</h3>
+    <input id="recipient" type="text" placeholder="Demo recipient name">
+    <input id="amount" type="number" min="1" placeholder="Demo amount in USD">
+    <button id="transferBtn">Transfer</button>
+  </div>
+</div>
+
+<div class="receipt hidden" id="receipt">
+  <h3>DEMO TRANSACTION RECEIPT</h3>
+  <p class="receipt-label">DEMO ONLY — NO REAL MONEY MOVED</p>
+
+  <div class="receipt-row">
+    <span>Sender</span>
+    <span id="receiptSender"></span>
+  </div>
+  <div class="receipt-row">
+    <span>Recipient</span>
+    <span id="receiptRecipient"></span>
+  </div>
+  <div class="receipt-row">
+    <span>Amount</span>
+    <span id="receiptAmount"></span>
+  </div>
+  <div class="receipt-row">
+    <span>Date</span>
+    <span id="receiptDate"></span>
+  </div>
+  <div class="receipt-row">
+    <span>Demo Reference</span>
+    <span id="receiptReference"></span>
+  </div>
+
+  <button class="secondary" id="printReceipt">Print Demo Receipt</button>
+</div>
+
+<div class="card">
+  <h3>Demo Transaction History</h3>
+  <div id="history">
+    <p class="muted">No demo transactions yet.</p>
+  </div>
+</div>
 DEMO ONLY: Use a demo email and a unique demo password. Never enter real bank login details. All balances and transfers are fictional and have no cash value.
 </div>
 </section>
@@ -345,7 +395,63 @@ $("loginBtn").onclick=async()=>{
 };
 
 $("transferBtn").onclick=async()=>{
-  $("transferBtn").onclick=async()=>{
+  if(!currentData || !auth.currentUser)return;
+
+  const recipient=$("recipient").value.trim();
+  const amount=Number($("amount").value);
+
+  if(!recipient || !Number.isFinite(amount) || amount<=0){
+    alert("Enter a valid demo recipient and amount.");
+    return;
+  }
+
+  if(amount>currentData.balance){
+    alert("Insufficient simulated balance.");
+    return;
+  }
+
+  const date=new Date().toLocaleString();
+  const reference="DEMO-"+Date.now();
+
+  const updated={
+    balance:currentData.balance-amount,
+    transactions:[
+      {
+        recipient,
+        amount,
+        date,
+        reference
+      },
+      ...currentData.transactions
+    ].slice(0,50)
+  };
+
+  try{
+    await updateDoc(userDoc(),updated);
+
+    currentData=updated;
+    render();
+
+    $("receiptSender").textContent=auth.currentUser.email;
+    $("receiptRecipient").textContent=recipient;
+    $("receiptAmount").textContent=money(amount);
+    $("receiptDate").textContent=date;
+    $("receiptReference").textContent=reference;
+
+    $("receipt").classList.remove("hidden");
+    $("recipient").value="";
+    $("amount").value="";
+
+    $("receipt").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    alert("Could not save demo transaction: "+error.message);
+  }
+};
+
+$("printReceipt").onclick=()=>{
+  window.print();
+};
   if(!currentData || !auth.currentUser)return;
 
   const recipient=$("recipient").value.trim();
