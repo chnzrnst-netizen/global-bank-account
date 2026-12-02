@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL BANKING SIMULATOR</title>
+<title>GLOBAL BANKING </title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,6 +64,22 @@ h3{margin-bottom:15px}
  margin-top:20px
 }
 
+.balance{
+ margin-top:20px;
+ padding:20px;
+ background:#071b35;
+ border:1px solid #263958;
+ border-radius:12px
+}
+
+.amount{
+ font-size:36px;
+ font-weight:900;
+ margin:15px 0;
+ overflow-wrap:anywhere;
+ color:#65c9ff
+}
+
 input{
  width:100%;
  padding:14px;
@@ -84,6 +101,11 @@ button{
  font-weight:bold;
  cursor:pointer;
  margin-top:10px
+}
+
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed
 }
 
 .secondary{background:#243a58}
@@ -180,7 +202,8 @@ footer{
 
 <header>
  <div class="logo">GLOBAL BANKING</div>
-</head
+ 
+</header>
 
 <main class="container">
 
@@ -189,151 +212,106 @@ footer{
  <h1>Welcome</h1>
 
  <p class="muted">
- A banking 
+ Create an account or log in to your demo banking simulator.
  </p>
 
  <div class="card">
-
   <h3>Create Account</h3>
 
-  <input
-   id="signupName"
-   type="text"
-   placeholder="Enter your full name"
-  >
+  <input id="signupName" type="text"
+   placeholder="Enter your full name">
 
-  <input
-   id="signupEmail"
-   type="email"
-   placeholder="Email address"
-  >
+  <input id="signupEmail" type="email"
+   placeholder="Email address">
 
-  <input
-   id="signupPassword"
-   type="password"
-   placeholder="Password (at least 8 characters)"
-  >
+  <input id="signupPassword" type="password"
+   placeholder="Password (at least 8 characters)">
 
-  <input
-   id="confirmPassword"
-   type="password"
-   placeholder="Confirm password"
-  >
+  <input id="confirmPassword" type="password"
+   placeholder="Confirm password">
 
   <button id="signupBtn">Create Account</button>
-
  </div>
 
  <div class="card">
-
   <h3>Login</h3>
 
-  <input
-   id="loginEmail"
-   type="email"
-   placeholder="Email address"
-  >
+  <input id="loginEmail" type="email"
+   placeholder="Email address">
 
-  <input
-   id="loginPassword"
-   type="password"
-   placeholder="Password"
-  >
+  <input id="loginPassword" type="password"
+   placeholder="Password">
 
   <button id="loginBtn">Login</button>
 
   <button class="secondary" id="resetBtn">
    Reset Password
   </button>
-
  </div>
 
  <div class="notice">
- — This website is a banking account 
+  DEMO ONLY: This website is a banking .
+  funds are held or transferred.
  </div>
 
 </section>
-
 
 <section id="dashboard" class="hidden">
 
  <div class="card">
 
   <h1 id="welcomeName">Welcome!</h1>
-  
-<div class="balance">
-  <p>ACCOUNT BALANCE</p>
-  <div class="amount" id="balance" style="font-weight:900;font-size:36px;">
-$550,000.00
-  </div>
-  <p class="muted">
-   Welcome back to your account.
-  </p>
 
-  <p class="muted">
+  <p class="muted">Welcome back to your bank account.</p>
+
+  <div class="balance">
+   <p>ACCOUNT BALANCE</p>
+
+   <div class="amount" id="balance">$550,000.00</div>
+
    
-  </p>
+  </div>
 
  </div>
-
 
  <div class="cards">
 
   <div class="card">
+   <h3> Transfer</h3>
 
-   <h3>Demo Transfer</h3>
+   <input id="recipient" type="text"
+    placeholder="Recipient name">
 
-   <input
-    id="recipient"
-    type="text"
-    placeholder=" recipient name"
-   >
+   <input id="amount" type="number"
+    min="0.01" step="0.01"
+    placeholder="Amount">
 
-   <input
-    id="amount"
-    type="number"
-    min="0.01"
-    step="0.01"
-    placeholder= "Amount"
-   >
-
-   <button id="transferBtn">
-    Transfer Now
-   </button>
-
+   <button id="transferBtn">Transfer Now</button>
   </div>
 
-
   <div class="card">
-
    <h3>Account Information</h3>
 
    <p class="muted">Account holder:</p>
-
    <p id="accountName"></p>
 
    <br>
 
    <p class="muted">Signed in as:</p>
-
    <p id="accountEmail"></p>
 
    <button class="secondary" id="logoutBtn">
     Logout
    </button>
-
   </div>
 
  </div>
 
-
  <div id="receipt" class="receipt hidden">
 
-  <h3>SIMULATED TRANSFER RECEIPT</h3>
+  <h3> TRANSFER RECEIPT</h3>
 
-  <p class="receipt-label">
-   SUCCESSFUL 
-  </p>
+  <p class="receipt-label">TRANSACTION</p>
 
   <div class="receipt-row">
    <span>Sender</span>
@@ -346,7 +324,7 @@ $550,000.00
   </div>
 
   <div class="receipt-row">
-   <span>Demo Amount</span>
+   <span> Amount</span>
    <span id="receiptAmount"></span>
   </div>
 
@@ -360,28 +338,20 @@ $550,000.00
    <span id="receiptReference"></span>
   </div>
 
-  <button id="printReceipt">
-   Print Receipt
-  </button>
+  <button id="printReceipt">Print Receipt</button>
 
  </div>
 
-
  <div class="card">
-
-  <h3>Demo Transaction History</h3>
+  <h3> Transaction History</h3>
 
   <div id="history" class="muted">
    No transactions yet.
   </div>
-
  </div>
 
-
- <div class="notice">
- — All balances and transactions .
- transferred.
- </div>
+ 
+ 
 
 </section>
 
@@ -390,7 +360,6 @@ $550,000.00
 <footer>
  GLOBAL BANKING 
 </footer>
-
 
 <script type="module">
 
@@ -413,9 +382,8 @@ import {
  doc,
  getDoc,
  setDoc,
- updateDoc
+ runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 
 const firebaseConfig = {
  apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
@@ -427,7 +395,6 @@ const firebaseConfig = {
  measurementId: "G-WER4GENXEF"
 };
 
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -436,18 +403,15 @@ const $ = id => document.getElementById(id);
 
 let currentData = null;
 
-
 function showLogin(){
  $("welcome").classList.remove("hidden");
  $("dashboard").classList.add("hidden");
 }
 
-
 function showDashboard(){
  $("welcome").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
 }
-
 
 function money(value){
  return new Intl.NumberFormat("en-US",{
@@ -456,11 +420,9 @@ function money(value){
  }).format(value);
 }
 
-
-function userDoc(){
- return doc(db,"users",auth.currentUser.uid);
+function userDoc(uid){
+ return doc(db,"users",uid);
 }
-
 
 // CREATE ACCOUNT
 
@@ -486,6 +448,8 @@ $("signupBtn").onclick = async()=>{
   return;
  }
 
+ $("signupBtn").disabled = true;
+
  try{
 
   const result = await createUserWithEmailAndPassword(
@@ -496,7 +460,7 @@ $("signupBtn").onclick = async()=>{
    displayName:fullName
   });
 
-  await setDoc(doc(db,"users",result.user.uid),{
+  await setDoc(userDoc(result.user.uid),{
    displayName:fullName,
    balance:550000,
    transactions:[]
@@ -508,10 +472,13 @@ $("signupBtn").onclick = async()=>{
 
   alert("Signup error: "+error.message);
 
+ }finally{
+
+  $("signupBtn").disabled = false;
+
  }
 
 };
-
 
 // LOGIN
 
@@ -520,11 +487,14 @@ $("loginBtn").onclick = async()=>{
  const email = $("loginEmail").value.trim();
  const password = $("loginPassword").value;
 
+ if(!email || !password){
+  alert("Enter your email and password.");
+  return;
+ }
+
  try{
 
-  await signInWithEmailAndPassword(
-   auth,email,password
-  );
+  await signInWithEmailAndPassword(auth,email,password);
 
  }catch(error){
 
@@ -533,7 +503,6 @@ $("loginBtn").onclick = async()=>{
  }
 
 };
-
 
 // RESET PASSWORD
 
@@ -549,7 +518,6 @@ $("resetBtn").onclick = async()=>{
  try{
 
   await sendPasswordResetEmail(auth,email);
-
   alert("Password reset email sent. Check your inbox.");
 
  }catch(error){
@@ -560,14 +528,13 @@ $("resetBtn").onclick = async()=>{
 
 };
 
-
 // LOAD ACCOUNT
 
 async function loadAccount(user){
 
  try{
 
-  const ref = doc(db,"users",user.uid);
+  const ref = userDoc(user.uid);
   const snap = await getDoc(ref);
 
   if(!snap.exists()){
@@ -594,24 +561,20 @@ async function loadAccount(user){
 
   }
 
-
   const displayName =
    currentData.displayName ||
    user.displayName ||
    (user.email ? user.email.split("@")[0] : "Demo User");
 
   $("welcomeName").textContent =
-   "Welcome, "+displayName+"! 👋";
+   "Welcome, "+displayName+"!";
 
   $("accountName").textContent = displayName;
-
-  $("accountEmail").textContent =
-   user.email || "Demo user";
+  $("accountEmail").textContent = user.email || "Demo user";
 
   $("receipt").classList.add("hidden");
 
   render();
-
   showDashboard();
 
  }catch(error){
@@ -622,75 +585,60 @@ async function loadAccount(user){
 
 }
 
-
-// DISPLAY TRANSACTION HISTORY
+// DISPLAY BALANCE AND HISTORY
 
 function render(){
 
- const history = $("history");
+ if(!currentData)return;
 
+ $("balance").textContent = money(currentData.balance);
+
+ const history = $("history");
  history.replaceChildren();
 
  if(!currentData.transactions.length){
-
   history.textContent = "No demo transactions yet.";
-
   return;
-
  }
 
  currentData.transactions.forEach(item=>{
 
   const row = document.createElement("div");
-
   row.className = "transaction";
 
   const left = document.createElement("span");
-
-  left.textContent =
-   "To: "+item.recipient+" · "+item.date;
+  left.textContent = "To: "+item.recipient+" · "+item.date;
 
   const right = document.createElement("strong");
-
   right.textContent = money(item.amount);
 
   row.append(left,right);
-
   history.appendChild(row);
 
  });
 
 }
 
-
-// TRANSFER
+// DEMO TRANSFER
 
 $("transferBtn").onclick = async()=>{
 
  if(!currentData || !auth.currentUser)return;
 
  const recipient = $("recipient").value.trim();
-
  const amount = Number($("amount").value);
 
  if(!recipient || !Number.isFinite(amount) || amount <= 0){
-
-  alert("Enter a recipient and a valid  amount.");
-
+  alert("Enter a recipient and a valid amount.");
   return;
-
  }
 
  if(amount > currentData.balance){
-
-  alert("Insufficient simulated balance.");
-
+  alert("Insufficient demo balance.");
   return;
-
  }
 
  const date = new Date().toLocaleString();
-
  const reference = "DEMO-"+Date.now();
 
  const transaction = {
@@ -700,19 +648,43 @@ $("transferBtn").onclick = async()=>{
   reference
  };
 
- const updated = {
-  balance:currentData.balance-amount,
-  transactions:[
-   transaction,
-   ...currentData.transactions
-  ].slice(0,50)
- };
-
  $("transferBtn").disabled = true;
 
  try{
 
-  await updateDoc(userDoc(),updated);
+  const ref = userDoc(auth.currentUser.uid);
+
+  const updated = await runTransaction(db,async firestoreTransaction=>{
+
+   const snap = await firestoreTransaction.get(ref);
+
+   if(!snap.exists()){
+    throw new Error("Demo account record was not found.");
+   }
+
+   const data = snap.data();
+   const balance = Number(data.balance);
+
+   if(!Number.isFinite(balance) || balance < amount){
+    throw new Error("Insufficient demo balance.");
+   }
+
+   const newData = {
+    balance:balance-amount,
+    transactions:[
+     transaction,
+     ...(Array.isArray(data.transactions)?data.transactions:[])
+    ].slice(0,50)
+   };
+
+   firestoreTransaction.update(ref,newData);
+
+   return {
+    ...data,
+    ...newData
+   };
+
+  });
 
   currentData = updated;
 
@@ -721,20 +693,16 @@ $("transferBtn").onclick = async()=>{
   $("receiptSender").textContent =
    auth.currentUser.displayName ||
    auth.currentUser.email ||
-   "Demo user";
+   "Demo User";
 
   $("receiptRecipient").textContent = recipient;
-
   $("receiptAmount").textContent = money(amount);
-
   $("receiptDate").textContent = date;
-
   $("receiptReference").textContent = reference;
 
   $("receipt").classList.remove("hidden");
 
   $("recipient").value = "";
-
   $("amount").value = "";
 
   $("receipt").scrollIntoView({
@@ -754,31 +722,31 @@ $("transferBtn").onclick = async()=>{
 
 };
 
-
-// PRINT DEMO RECEIPT
+// PRINT RECEIPT
 
 $("printReceipt").onclick = ()=>window.print();
 
-
 // LOGOUT
 
-$("logoutBtn").onclick = ()=>signOut(auth);
+$("logoutBtn").onclick = async()=>{
 
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert("Logout error: "+error.message);
+ }
+
+};
 
 // AUTHENTICATION LISTENER
 
 onAuthStateChanged(auth,user=>{
 
  if(user){
-
   loadAccount(user);
-
  }else{
-
   currentData = null;
-
   showLogin();
-
  }
 
 });
@@ -786,4 +754,5 @@ onAuthStateChanged(auth,user=>{
 </script>
 
 </body>
- </html>
+   </html>
+ 
