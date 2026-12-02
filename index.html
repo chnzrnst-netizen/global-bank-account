@@ -431,7 +431,7 @@ $("signupBtn").onclick = async()=>{
    transactions:[]
   });
 
-  alert("Demo account created successfully.");
+  alert("GLOBAL BANK account created successfully.");
 
  }catch(error){
 
@@ -529,11 +529,11 @@ async function loadAccount(user){
   const displayName =
    currentData.displayName ||
    user.displayName ||
-   (user.email ? user.email.split("@")[0] : "Demo User");
+   (user.email ? user.email.split("@")[0] : "User");
 
   $("welcomeName").textContent = "Welcome, "+displayName+"!";
   $("accountName").textContent = displayName;
-  $("accountEmail").textContent = user.email || "Demo user";
+  $("accountEmail").textContent = user.email || "user";
 
   $("receipt").classList.add("hidden");
 
@@ -542,7 +542,7 @@ async function loadAccount(user){
 
  }catch(error){
 
-  alert("Could not load demo account: "+error.message);
+  alert("Could not load Global banking account: "+error.message);
 
  }
 
@@ -560,7 +560,7 @@ function render(){
  history.replaceChildren();
 
  if(!currentData.transactions.length){
-  history.textContent = "No demo transactions yet.";
+  history.textContent = "No transactions yet.";
   return;
  }
 
