@@ -4,122 +4,413 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GLOBAL BANKING SIMULATOR</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#071225;color:#f4f7ff;min-height:100vh}
-header{background:#101f39;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:19px;font-weight:bold;color:#65c9ff}
-.demo{background:#503d13;color:#ffdf83;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:bold}
-.container{max-width:950px;margin:30px auto;padding:15px}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#071225;
+ color:#f4f7ff;
+ min-height:100vh
+}
+
+header{
+ background:#101f39;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap
+}
+
+.logo{
+ font-size:19px;
+ font-weight:bold;
+ color:#65c9ff
+}
+
+.demo{
+ background:#503d13;
+ color:#ffdf83;
+ padding:9px 12px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:bold
+}
+
+.container{
+ max-width:950px;
+ margin:30px auto;
+ padding:15px
+}
+
 h1{font-size:25px;margin-bottom:12px}
 h3{margin-bottom:15px}
-.muted{color:#9eacc3;font-size:14px;line-height:1.6}
-.card{background:#101f39;border:1px solid #263958;border-radius:14px;padding:22px;margin-top:20px}
-input{width:100%;padding:14px;margin:10px 0;border-radius:9px;border:1px solid #344968;background:#071225;color:white;font-size:15px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#087eae;color:white;font-weight:bold;cursor:pointer;margin-top:10px}
+
+.muted{
+ color:#9eacc3;
+ font-size:14px;
+ line-height:1.6
+}
+
+.card{
+ background:#101f39;
+ border:1px solid #263958;
+ border-radius:14px;
+ padding:22px;
+ margin-top:20px
+}
+
+input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border-radius:9px;
+ border:1px solid #344968;
+ background:#071225;
+ color:white;
+ font-size:15px
+}
+
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ background:#087eae;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:10px
+}
+
 .secondary{background:#243a58}
-.balance{margin-top:25px;background:linear-gradient(135deg,#104d79,#087da0);border-radius:18px;padding:25px}
-.amount{font-size:34px;font-weight:bold;margin:15px 0;overflow-wrap:anywhere}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+ margin-top:20px
+}
+
 .hidden{display:none!important}
-.notice{margin-top:20px;padding:15px;border:1px solid #725c28;border-radius:10px;color:#ffdf83;background:#302817;font-size:13px;line-height:1.6}
-.receipt{background:white;color:#172033;border:2px dashed #087eae;border-radius:12px;padding:20px;margin-top:20px}
-.receipt h3{color:#087eae;text-align:center}
-.receipt-label{text-align:center;color:#9a6200;font-weight:bold;margin-bottom:18px}
-.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ddd;font-size:13px}
-.receipt-row span:last-child{text-align:right;overflow-wrap:anywhere}
-.transaction{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #263958;font-size:13px}
-footer{text-align:center;padding:25px;color:#8292aa;font-size:12px}
+
+.notice{
+ margin-top:20px;
+ padding:15px;
+ border:1px solid #725c28;
+ border-radius:10px;
+ color:#ffdf83;
+ background:#302817;
+ font-size:13px;
+ line-height:1.6
+}
+
+.receipt{
+ background:white;
+ color:#172033;
+ border:2px dashed #087eae;
+ border-radius:12px;
+ padding:20px;
+ margin-top:20px
+}
+
+.receipt h3{
+ color:#087eae;
+ text-align:center
+}
+
+.receipt-label{
+ text-align:center;
+ color:#9a6200;
+ font-weight:bold;
+ margin-bottom:18px
+}
+
+.receipt-row{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #ddd;
+ font-size:13px
+}
+
+.receipt-row span:last-child{
+ text-align:right;
+ overflow-wrap:anywhere
+}
+
+.transaction{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:14px 0;
+ border-bottom:1px solid #263958;
+ font-size:13px
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8292aa;
+ font-size:12px
+}
+
 @media print{
  body *{visibility:hidden}
  #receipt,#receipt *{visibility:visible}
- #receipt{display:block!important;position:absolute;left:0;top:0;width:100%;color:#172033;background:white}
+ #receipt{
+  display:block!important;
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  color:#172033;
+  background:white
+ }
  #receipt button{display:none}
 }
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">GLOBAL BANKING SIMULATOR</div>
- <div class="demo">DEMO ONLY ·</div>
-</header>
+ <div class="logo">GLOBAL BANKING</div>
+</head
 
 <main class="container">
+
 <section id="welcome">
+
  <h1>Welcome</h1>
- <p class="muted">A fictional banking simulator for demonstration purposes only.</p>
+
+ <p class="muted">
+ A banking 
+ </p>
 
  <div class="card">
-  <h3>Create Demo Account</h3>
-  <input id="signupEmail" type="email" placeholder="Email address">
-  <input id="signupPassword" type="password" placeholder="Password (at least 8 characters)">
-  <input id="confirmPassword" type="password" placeholder="Confirm password">
+
+  <h3>Create Account</h3>
+
+  <input
+   id="signupName"
+   type="text"
+   placeholder="Enter your full name"
+  >
+
+  <input
+   id="signupEmail"
+   type="email"
+   placeholder="Email address"
+  >
+
+  <input
+   id="signupPassword"
+   type="password"
+   placeholder="Password (at least 8 characters)"
+  >
+
+  <input
+   id="confirmPassword"
+   type="password"
+   placeholder="Confirm password"
+  >
+
   <button id="signupBtn">Create Account</button>
+
  </div>
 
  <div class="card">
+
   <h3>Login</h3>
-  <input id="loginEmail" type="email" placeholder="Email address">
-  <input id="loginPassword" type="password" placeholder="Password">
+
+  <input
+   id="loginEmail"
+   type="email"
+   placeholder="Email address"
+  >
+
+  <input
+   id="loginPassword"
+   type="password"
+   placeholder="Password"
+  >
+
   <button id="loginBtn">Login</button>
-  <button class="secondary" id="resetBtn">Reset Password</button>
+
+  <button class="secondary" id="resetBtn">
+   Reset Password
+  </button>
+
  </div>
 
- <div class="notice">DEMO ONLY —.</div>
+ <div class="notice">
+ — This website is a banking account 
+ </div>
+
 </section>
+
 
 <section id="dashboard" class="hidden">
- <div class="balance">
-  <p>Demo Account Balance</p>
-  <div class="amount" id="balance">$550,000.00</div>
-  <p class="muted">Simulated balance only · Account Balance</p>
- </div>
-
- <div class="cards">
-  <div class="card">
-   <h3>Demo Transfer</h3>
-   <input id="recipient" type="text" placeholder="Demo recipient name">
-   <input id="amount" type="number" min="0.01" step="0.01" placeholder="Demo amount">
-   <button id="transferBtn">Make Transfer</button>
-  </div>
-
-  <div class="card">
-   <h3>Account Information</h3>
-   <p class="muted">Signed in as:</p>
-   <p id="accountEmail"></p>
-   <button class="secondary" id="logoutBtn">Logout</button>
-  </div>
- </div>
-
- <div id="receipt" class="receipt hidden">
-  <h3>DEMO TRANSACTION RECEIPT</h3>
-  <p class="receipt-label">MONEY SENT </p>
-  <div class="receipt-row"><span>Sender</span><span id="receiptSender"></span></div>
-  <div class="receipt-row"><span>Recipient</span><span id="receiptRecipient"></span></div>
-  <div class="receipt-row"><span>Demo Amount</span><span id="receiptAmount"></span></div>
-  <div class="receipt-row"><span>Date</span><span id="receiptDate"></span></div>
-  <div class="receipt-row"><span>Reference</span><span id="receiptReference"></span></div>
-  <button id="printReceipt">Print Demo Receipt</button>
- </div>
 
  <div class="card">
-  <h3>Demo Transaction History</h3>
-  <div id="history" class="muted">No demo transactions yet.</div>
+
+  <h1 id="welcomeName">Welcome!</h1>
+
+  <p class="muted">
+   Welcome back to your account.
+  </p>
+
+  <p class="muted">
+   
+  </p>
+
  </div>
 
- <div class="notice">DEMO ONLY — All balances, transfers.</div>
+
+ <div class="cards">
+
+  <div class="card">
+
+   <h3>Demo Transfer</h3>
+
+   <input
+    id="recipient"
+    type="text"
+    placeholder=" recipient name"
+   >
+
+   <input
+    id="amount"
+    type="number"
+    min="0.01"
+    step="0.01"
+    placeholder= "Amount"
+   >
+
+   <button id="transferBtn">
+    Transfer Now
+   </button>
+
+  </div>
+
+
+  <div class="card">
+
+   <h3>Account Information</h3>
+
+   <p class="muted">Account holder:</p>
+
+   <p id="accountName"></p>
+
+   <br>
+
+   <p class="muted">Signed in as:</p>
+
+   <p id="accountEmail"></p>
+
+   <button class="secondary" id="logoutBtn">
+    Logout
+   </button>
+
+  </div>
+
+ </div>
+
+
+ <div id="receipt" class="receipt hidden">
+
+  <h3>SIMULATED TRANSFER RECEIPT</h3>
+
+  <p class="receipt-label">
+   SUCCESSFUL 
+  </p>
+
+  <div class="receipt-row">
+   <span>Sender</span>
+   <span id="receiptSender"></span>
+  </div>
+
+  <div class="receipt-row">
+   <span>Recipient</span>
+   <span id="receiptRecipient"></span>
+  </div>
+
+  <div class="receipt-row">
+   <span>Demo Amount</span>
+   <span id="receiptAmount"></span>
+  </div>
+
+  <div class="receipt-row">
+   <span>Date</span>
+   <span id="receiptDate"></span>
+  </div>
+
+  <div class="receipt-row">
+   <span>Reference</span>
+   <span id="receiptReference"></span>
+  </div>
+
+  <button id="printReceipt">
+   Print Receipt
+  </button>
+
+ </div>
+
+
+ <div class="card">
+
+  <h3>Demo Transaction History</h3>
+
+  <div id="history" class="muted">
+   No transactions yet.
+  </div>
+
+ </div>
+
+
+ <div class="notice">
+ — All balances and transactions .
+ transferred.
+ </div>
+
 </section>
+
 </main>
 
-<footer>GLOBAL BANKING SIMULATOR · FICTIONAL DEMO</footer><script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<footer>
+ GLOBAL BANKING 
+</footer>
+
+
+<script type="module">
+
 import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- signOut,onAuthStateChanged,sendPasswordResetEmail
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ sendPasswordResetEmail,
+ updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
- getFirestore,doc,getDoc,setDoc,updateDoc
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 
 const firebaseConfig = {
  apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
@@ -131,187 +422,363 @@ const firebaseConfig = {
  measurementId: "G-WER4GENXEF"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-let currentData=null;
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let currentData = null;
+
 
 function showLogin(){
  $("welcome").classList.remove("hidden");
  $("dashboard").classList.add("hidden");
 }
+
+
 function showDashboard(){
  $("welcome").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
 }
+
+
 function money(value){
- return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(value);
+ return new Intl.NumberFormat("en-US",{
+  style:"currency",
+  currency:"USD"
+ }).format(value);
 }
+
+
 function userDoc(){
  return doc(db,"users",auth.currentUser.uid);
 }
 
-$("signupBtn").onclick=async()=>{
- const email=$("signupEmail").value.trim();
- const password=$("signupPassword").value;
- const confirm=$("confirmPassword").value;
 
- if(!email||password.length<8){
+// CREATE ACCOUNT
+
+$("signupBtn").onclick = async()=>{
+
+ const fullName = $("signupName").value.trim();
+ const email = $("signupEmail").value.trim();
+ const password = $("signupPassword").value;
+ const confirm = $("confirmPassword").value;
+
+ if(!fullName){
+  alert("Please enter your full name.");
+  return;
+ }
+
+ if(!email || password.length < 8){
   alert("Enter a valid email and a password of at least 8 characters.");
   return;
  }
- if(password!==confirm){
+
+ if(password !== confirm){
   alert("Passwords do not match.");
   return;
  }
+
  try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
+
+  const result = await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await updateProfile(result.user,{
+   displayName:fullName
+  });
+
   await setDoc(doc(db,"users",result.user.uid),{
+   displayName:fullName,
    balance:550000,
    transactions:[]
   });
+
   alert("Demo account created successfully.");
+
  }catch(error){
+
   alert("Signup error: "+error.message);
+
  }
+
 };
 
-$("loginBtn").onclick=async()=>{
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
+
+// LOGIN
+
+$("loginBtn").onclick = async()=>{
+
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
+
  try{
-  await signInWithEmailAndPassword(auth,email,password);
+
+  await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
  }catch(error){
+
   alert("Login error: "+error.message);
+
  }
+
 };
 
-$("resetBtn").onclick=async()=>{
- const email=$("loginEmail").value.trim();
+
+// RESET PASSWORD
+
+$("resetBtn").onclick = async()=>{
+
+ const email = $("loginEmail").value.trim();
+
  if(!email){
   alert("Enter your email in the login email box first.");
   return;
  }
+
  try{
+
   await sendPasswordResetEmail(auth,email);
+
   alert("Password reset email sent. Check your inbox.");
+
  }catch(error){
+
   alert("Reset error: "+error.message);
+
  }
+
 };
 
+
+// LOAD ACCOUNT
+
 async function loadAccount(user){
+
  try{
-  const ref=doc(db,"users",user.uid);
-  const snap=await getDoc(ref);
+
+  const ref = doc(db,"users",user.uid);
+  const snap = await getDoc(ref);
 
   if(!snap.exists()){
-   await setDoc(ref,{balance:550000,transactions:[]});
-   currentData={balance:550000,transactions:[]};
+
+   currentData = {
+    displayName:user.displayName || "",
+    balance:550000,
+    transactions:[]
+   };
+
+   await setDoc(ref,currentData);
+
   }else{
-   currentData=snap.data();
-   if(typeof currentData.balance!=="number") currentData.balance=550000;
-   if(!Array.isArray(currentData.transactions)) currentData.transactions=[];
+
+   currentData = snap.data();
+
+   if(typeof currentData.balance !== "number"){
+    currentData.balance = 550000;
+   }
+
+   if(!Array.isArray(currentData.transactions)){
+    currentData.transactions = [];
+   }
+
   }
 
-  $("accountEmail").textContent=user.email||"Demo user";
+
+  const displayName =
+   currentData.displayName ||
+   user.displayName ||
+   (user.email ? user.email.split("@")[0] : "Demo User");
+
+  $("welcomeName").textContent =
+   "Welcome, "+displayName+"! 👋";
+
+  $("accountName").textContent = displayName;
+
+  $("accountEmail").textContent =
+   user.email || "Demo user";
+
+  $("receipt").classList.add("hidden");
+
   render();
+
   showDashboard();
+
  }catch(error){
+
   alert("Could not load demo account: "+error.message);
+
  }
+
 }
 
+
+// DISPLAY TRANSACTION HISTORY
+
 function render(){
- $("balance").textContent=money(currentData.balance);
- const history=$("history");
+
+ const history = $("history");
+
  history.replaceChildren();
 
  if(!currentData.transactions.length){
-  history.textContent="No demo transactions yet.";
+
+  history.textContent = "No demo transactions yet.";
+
   return;
+
  }
 
  currentData.transactions.forEach(item=>{
-  const row=document.createElement("div");
-  row.className="transaction";
 
-  const left=document.createElement("span");
-  left.textContent="To: "+item.recipient+" · "+item.date;
+  const row = document.createElement("div");
 
-  const right=document.createElement("strong");
-  right.textContent=money(item.amount);
+  row.className = "transaction";
+
+  const left = document.createElement("span");
+
+  left.textContent =
+   "To: "+item.recipient+" · "+item.date;
+
+  const right = document.createElement("strong");
+
+  right.textContent = money(item.amount);
 
   row.append(left,right);
+
   history.appendChild(row);
+
  });
+
 }
 
-$("transferBtn").onclick=async()=>{
- if(!currentData||!auth.currentUser)return;
 
- const recipient=$("recipient").value.trim();
- const amount=Number($("amount").value);
+// TRANSFER
 
- if(!recipient||!Number.isFinite(amount)||amount<=0){
-  alert("Enter a recipient and a valid demo amount.");
+$("transferBtn").onclick = async()=>{
+
+ if(!currentData || !auth.currentUser)return;
+
+ const recipient = $("recipient").value.trim();
+
+ const amount = Number($("amount").value);
+
+ if(!recipient || !Number.isFinite(amount) || amount <= 0){
+
+  alert("Enter a recipient and a valid  amount.");
+
   return;
+
  }
- if(amount>currentData.balance){
+
+ if(amount > currentData.balance){
+
   alert("Insufficient simulated balance.");
+
   return;
+
  }
 
- const date=new Date().toLocaleString();
- const reference="DEMO-"+Date.now();
+ const date = new Date().toLocaleString();
 
- const transaction={
+ const reference = "DEMO-"+Date.now();
+
+ const transaction = {
   recipient,
   amount,
   date,
   reference
  };
 
- const updated={
+ const updated = {
   balance:currentData.balance-amount,
-  transactions:[transaction,...currentData.transactions].slice(0,50)
+  transactions:[
+   transaction,
+   ...currentData.transactions
+  ].slice(0,50)
  };
 
- $("transferBtn").disabled=true;
+ $("transferBtn").disabled = true;
+
  try{
+
   await updateDoc(userDoc(),updated);
-  currentData=updated;
+
+  currentData = updated;
+
   render();
 
-  $("receiptSender").textContent=auth.currentUser.email||"Demo user";
-  $("receiptRecipient").textContent=recipient;
-  $("receiptAmount").textContent=money(amount);
-  $("receiptDate").textContent=date;
-  $("receiptReference").textContent=reference;
+  $("receiptSender").textContent =
+   auth.currentUser.displayName ||
+   auth.currentUser.email ||
+   "Demo user";
+
+  $("receiptRecipient").textContent = recipient;
+
+  $("receiptAmount").textContent = money(amount);
+
+  $("receiptDate").textContent = date;
+
+  $("receiptReference").textContent = reference;
 
   $("receipt").classList.remove("hidden");
-  $("recipient").value="";
-  $("amount").value="";
-  $("receipt").scrollIntoView({behavior:"smooth",block:"start"});
+
+  $("recipient").value = "";
+
+  $("amount").value = "";
+
+  $("receipt").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
+
  }catch(error){
+
   alert("Could not save demo transaction: "+error.message);
+
  }finally{
-  $("transferBtn").disabled=false;
+
+  $("transferBtn").disabled = false;
+
  }
+
 };
 
-$("printReceipt").onclick=()=>window.print();
-$("logoutBtn").onclick=()=>signOut(auth);
+
+// PRINT DEMO RECEIPT
+
+$("printReceipt").onclick = ()=>window.print();
+
+
+// LOGOUT
+
+$("logoutBtn").onclick = ()=>signOut(auth);
+
+
+// AUTHENTICATION LISTENER
 
 onAuthStateChanged(auth,user=>{
+
  if(user){
+
   loadAccount(user);
+
  }else{
-  currentData=null;
+
+  currentData = null;
+
   showLogin();
+
  }
+
 });
+
 </script>
+
 </body>
-</html>
+ </html>
