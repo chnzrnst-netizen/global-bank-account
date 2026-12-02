@@ -26,11 +26,7 @@ header{
  flex-wrap:wrap
 }
 
-.logo{
- font-size:19px;
- font-weight:bold;
- color:#65c9ff
-}
+.logo{font-size:19px;font-weight:bold;color:#65c9ff}
 
 .demo{
  background:#503d13;
@@ -41,20 +37,12 @@ header{
  font-weight:bold
 }
 
-.container{
- max-width:950px;
- margin:30px auto;
- padding:15px
-}
+.container{max-width:950px;margin:30px auto;padding:15px}
 
 h1{font-size:25px;margin-bottom:12px}
 h3{margin-bottom:15px}
 
-.muted{
- color:#9eacc3;
- font-size:14px;
- line-height:1.6
-}
+.muted{color:#9eacc3;font-size:14px;line-height:1.6}
 
 .card{
  background:#101f39;
@@ -103,11 +91,7 @@ button{
  margin-top:10px
 }
 
-button:disabled{
- opacity:.6;
- cursor:not-allowed
-}
-
+button:disabled{opacity:.6;cursor:not-allowed}
 .secondary{background:#243a58}
 
 .cards{
@@ -139,10 +123,7 @@ button:disabled{
  margin-top:20px
 }
 
-.receipt h3{
- color:#087eae;
- text-align:center
-}
+.receipt h3{color:#087eae;text-align:center}
 
 .receipt-label{
  text-align:center;
@@ -210,25 +191,15 @@ footer{
 <section id="welcome">
 
  <h1>Welcome</h1>
-
- <p class="muted">
- Create an account or log in to your demo banking simulator.
- </p>
+ <p class="muted">Create an account or log in to your Account.</p>
 
  <div class="card">
   <h3>Create Account</h3>
 
-  <input id="signupName" type="text"
-   placeholder="Enter your full name">
-
-  <input id="signupEmail" type="email"
-   placeholder="Email address">
-
-  <input id="signupPassword" type="password"
-   placeholder="Password (at least 8 characters)">
-
-  <input id="confirmPassword" type="password"
-   placeholder="Confirm password">
+  <input id="signupName" type="text" placeholder="Enter your full name">
+  <input id="signupEmail" type="email" placeholder="Email address">
+  <input id="signupPassword" type="password" placeholder="Password (at least 8 characters)">
+  <input id="confirmPassword" type="password" placeholder="Confirm password">
 
   <button id="signupBtn">Create Account</button>
  </div>
@@ -236,22 +207,16 @@ footer{
  <div class="card">
   <h3>Login</h3>
 
-  <input id="loginEmail" type="email"
-   placeholder="Email address">
-
-  <input id="loginPassword" type="password"
-   placeholder="Password">
+  <input id="loginEmail" type="email" placeholder="Email address">
+  <input id="loginPassword" type="password" placeholder="Password">
 
   <button id="loginBtn">Login</button>
-
-  <button class="secondary" id="resetBtn">
-   Reset Password
-  </button>
+  <button class="secondary" id="resetBtn">Reset Password</button>
  </div>
 
  <div class="notice">
-  DEMO ONLY: This website is a banking .
-  funds are held or transferred.
+  This is an online banking .
+  
  </div>
 
 </section>
@@ -261,15 +226,12 @@ footer{
  <div class="card">
 
   <h1 id="welcomeName">Welcome!</h1>
-
-  <p class="muted">Welcome back to your bank account.</p>
+  <p class="muted">Welcome back to your account.</p>
 
   <div class="balance">
-   <p>ACCOUNT BALANCE</p>
-
+   <p> ACCOUNT BALANCE</p>
    <div class="amount" id="balance">$550,000.00</div>
-
-   
+   <p class="muted">Balance</p>
   </div>
 
  </div>
@@ -277,14 +239,19 @@ footer{
  <div class="cards">
 
   <div class="card">
-   <h3> Transfer</h3>
+   <h3>Transfer</h3>
 
-   <input id="recipient" type="text"
-    placeholder="Recipient name">
+   <input id="recipient" type="text" placeholder="Recipient name">
 
-   <input id="amount" type="number"
-    min="0.01" step="0.01"
-    placeholder="Amount">
+   <input
+    id="recipientAccount"
+    type="text"
+    inputmode="numeric"
+    maxlength="10"
+    placeholder="Receiver account number"
+   >
+
+   <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount">
 
    <button id="transferBtn">Transfer Now</button>
   </div>
@@ -300,17 +267,14 @@ footer{
    <p class="muted">Signed in as:</p>
    <p id="accountEmail"></p>
 
-   <button class="secondary" id="logoutBtn">
-    Logout
-   </button>
+   <button class="secondary" id="logoutBtn">Logout</button>
   </div>
 
  </div>
 
  <div id="receipt" class="receipt hidden">
 
-  <h3> TRANSFER RECEIPT</h3>
-
+  <h3>TRANSFER RECEIPT</h3>
   <p class="receipt-label">TRANSACTION</p>
 
   <div class="receipt-row">
@@ -324,7 +288,12 @@ footer{
   </div>
 
   <div class="receipt-row">
-   <span> Amount</span>
+   <span>Receiver Account Number</span>
+   <span id="receiptAccount"></span>
+  </div>
+
+  <div class="receipt-row">
+   <span>Amount</span>
    <span id="receiptAmount"></span>
   </div>
 
@@ -339,27 +308,23 @@ footer{
   </div>
 
   <button id="printReceipt">Print Receipt</button>
-
  </div>
 
  <div class="card">
   <h3> Transaction History</h3>
-
-  <div id="history" class="muted">
-   No transactions yet.
-  </div>
+  <div id="history" class="muted">No transactions yet.</div>
  </div>
 
- 
- 
+ <div class="notice">
+  All balances and transactions shown here .
+  
+ </div>
 
 </section>
 
 </main>
 
-<footer>
- GLOBAL BANKING 
-</footer>
+<footer>GLOBAL BANKING  ·</footer>
 
 <script type="module">
 
@@ -566,9 +531,7 @@ async function loadAccount(user){
    user.displayName ||
    (user.email ? user.email.split("@")[0] : "Demo User");
 
-  $("welcomeName").textContent =
-   "Welcome, "+displayName+"!";
-
+  $("welcomeName").textContent = "Welcome, "+displayName+"!";
   $("accountName").textContent = displayName;
   $("accountEmail").textContent = user.email || "Demo user";
 
@@ -607,7 +570,10 @@ function render(){
   row.className = "transaction";
 
   const left = document.createElement("span");
-  left.textContent = "To: "+item.recipient+" · "+item.date;
+  left.textContent =
+   "To: "+item.recipient+
+   " · Account: "+item.recipientAccount+
+   " · "+item.date;
 
   const right = document.createElement("strong");
   right.textContent = money(item.amount);
@@ -626,11 +592,19 @@ $("transferBtn").onclick = async()=>{
  if(!currentData || !auth.currentUser)return;
 
  const recipient = $("recipient").value.trim();
+ const recipientAccount = $("recipientAccount").value.trim();
  const amount = Number($("amount").value);
 
- if(!recipient || !Number.isFinite(amount) || amount <= 0){
-  alert("Enter a recipient and a valid amount.");
+ if(
+  !recipient ||
+  !/^\d{10}$/.test(recipientAccount) ||
+  !Number.isFinite(amount) ||
+  amount <= 0
+ ){
+
+  alert("Enter the recipient name, a 10-digit demo account number and a valid amount.");
   return;
+
  }
 
  if(amount > currentData.balance){
@@ -643,6 +617,7 @@ $("transferBtn").onclick = async()=>{
 
  const transaction = {
   recipient,
+  recipientAccount,
   amount,
   date,
   reference
@@ -696,6 +671,7 @@ $("transferBtn").onclick = async()=>{
    "Demo User";
 
   $("receiptRecipient").textContent = recipient;
+  $("receiptAccount").textContent = recipientAccount;
   $("receiptAmount").textContent = money(amount);
   $("receiptDate").textContent = date;
   $("receiptReference").textContent = reference;
@@ -703,6 +679,7 @@ $("transferBtn").onclick = async()=>{
   $("receipt").classList.remove("hidden");
 
   $("recipient").value = "";
+  $("recipientAccount").value = "";
   $("amount").value = "";
 
   $("receipt").scrollIntoView({
@@ -754,5 +731,5 @@ onAuthStateChanged(auth,user=>{
 </script>
 
 </body>
-   </html>
- 
+ </html>
+                                  
