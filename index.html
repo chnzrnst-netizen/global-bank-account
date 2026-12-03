@@ -12,40 +12,32 @@ body{
  font-family:Arial,sans-serif;
  background:#071225;
  color:#f4f7ff;
- padding:20px;
+ padding:16px;
 }
 header{
- text-align:center;
- padding:22px 10px;
  background:#102344;
+ padding:22px;
  border-radius:14px;
- margin-bottom:20px;
+ text-align:center;
+ margin-bottom:16px;
 }
-header h2{letter-spacing:1px}
 .notice{
  background:#263b5c;
  color:#dceaff;
- padding:10px;
+ padding:11px;
  border-radius:8px;
  text-align:center;
- font-size:13px;
+ font-size:12px;
  margin-bottom:18px;
 }
 .card{
  background:#102344;
- padding:20px;
+ padding:19px;
  border-radius:14px;
- margin-bottom:18px;
+ margin-bottom:17px;
  box-shadow:0 5px 18px #0004;
 }
 h3{margin-bottom:14px}
-.balance-label{color:#b7c8e4;font-size:14px}
-.balance{
- font-size:32px;
- font-weight:bold;
- margin-top:8px;
- color:#fff;
-}
 input{
  width:100%;
  padding:14px;
@@ -53,7 +45,7 @@ input{
  border-radius:8px;
  background:#071a32;
  color:white;
- margin:8px 0;
+ margin:7px 0;
  font-size:15px;
 }
 button{
@@ -63,18 +55,43 @@ button{
  border-radius:8px;
  background:#1688e8;
  color:white;
- font-size:16px;
+ font-size:15px;
  font-weight:bold;
  margin-top:10px;
 }
-button:active{opacity:.8}
-.small{font-size:12px;color:#b7c8e4;margin-top:8px}
-.transaction{
- padding:12px 0;
- border-bottom:1px solid #344966;
- font-size:14px;
+button.secondary{background:#344966}
+button:disabled{opacity:.5}
+a{color:#79bdff}
+.small{
+ color:#b7c8e4;
+ font-size:12px;
+ margin-top:9px;
+ line-height:1.5;
 }
-#receipt{display:none}
+.balance-label{color:#b7c8e4;font-size:14px}
+.balance{
+ font-size:32px;
+ font-weight:bold;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+.transaction{
+ border-bottom:1px solid #344966;
+ padding:12px 0;
+ font-size:13px;
+ line-height:1.5;
+}
+#dashboard,#pinSetup,#receipt{display:none}
+#message,#authMessage,#pinMessage{
+ font-size:13px;
+ margin-top:12px;
+ line-height:1.5;
+}
+#receipt{
+ background:#fff;
+ color:#111;
+}
+#receipt .small{color:#555}
 #customerCare{
  position:fixed;
  right:18px;
@@ -92,6 +109,7 @@ button:active{opacity:.8}
  text-decoration:none;
  box-shadow:0 4px 15px #0008;
 }
+.hidden{display:none!important}
 </style>
 </head>
 
@@ -99,49 +117,129 @@ button:active{opacity:.8}
 
 <header>
  <h2>GLOBAL BANKING</h2>
+ <p class="small">SIMULATOR</p>
 </header>
 
 <div class="notice">
  
 </div>
 
-<div class="card">
- <h3>Welcome to Global Banking</h3>
- <div class="balance-label">Available Balance</div>
- <div class="balance" id="balance">$550,000.00</div>
- <p class="small"></p>
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+ <h3>Login</h3>
+ <input id="loginEmail" type="email" placeholder="Email address">
+ <input id="loginPassword" type="password" placeholder="Password">
+ <button onclick="loginUser()">Login</button>
+ <p class="small">
+  <a href="#" onclick="resetPassword();return false;">Forgot password?</a>
+ </p>
+ <p id="authMessage"></p>
 </div>
 
-<div class="card">
- <h3>Transfer</h3>
- <input id="recipient" placeholder="Receiver name">
- <input id="account" placeholder="receiver account number">
- <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount in USD">
- <button onclick="makeTransfer()"> Transfer now</button>
- <p class="small" id="message"></p>
+<!-- REGISTRATION -->
+<div class="card" id="registerCard">
+ <h3>Create Account</h3>
+ <input id="fullName" placeholder="Full name">
+ <input id="registerEmail" type="email" placeholder="Email address">
+ <input id="registerPassword" type="password" placeholder="Create password">
+ <input id="confirmPassword" type="password" placeholder="Confirm password">
+ <input id="registerPin" type="password" inputmode="numeric"
+ maxlength="4" placeholder="Create 4-digit demo PIN">
+ <button onclick="registerUser()">Register</button>
+ <p class="small">
+  Use a PIN only. bank PIN.
+ </p>
 </div>
 
-<div class="card" id="receipt">
- <h3>Transaction Receipt</h3>
- <p id="receiptRecipient"></p>
- <p id="receiptAccount"></p>
- <p id="receiptAmount"></p>
- <p id="receiptDate"></p>
- <p class="small">PAYMENT CONFIRMATION</p>
- <button onclick="window.print()">Print  Receipt</button>
-</div>
+<!-- DASHBOARD -->
+<div id="dashboard">
 
-<div class="card">
- <h3> Transaction History</h3>
- <div id="history">No transactions yet.</div>
+ <div class="card">
+  <h3 id="welcome">Welcome</h3>
+  <div class="balance-label"> Available Balance</div>
+  <div class="balance" id="balance">$550,000.00</div>
+  <p class="small">balance.</p>
+  <button class="secondary" onclick="logoutUser()">Logout</button>
+ </div>
+
+ <!-- SETUP PIN FOR OLDER ACCOUNTS -->
+ <div class="card" id="pinSetup">
+  <h3>Set Your PIN</h3>
+  <p class="small">
+   Your existing  account needs a four-digit PIN before transfers can be made
+  </p>
+  <input id="newPin" type="password" inputmode="numeric"
+   maxlength="4" placeholder="Enter new 4-digit PIN">
+  <input id="confirmNewPin" type="password" inputmode="numeric"
+   maxlength="4" placeholder="Confirmation PIN">
+  <button onclick="saveNewPin()">Save Demo PIN</button>
+  <p id="pinMessage"></p>
+ </div>
+
+ <!-- TRANSFER -->
+ <div class="card" id="transferCard">
+  <h3>Transfer Now</h3>
+  <input id="recipient" placeholder="Receiver name">
+  <input id="receiverAccount" inputmode="numeric"
+   placeholder="Receiver account number">
+  <input id="amount" type="number" min="0.01" step="0.01"
+   placeholder="Amount in USD">
+  <input id="transferPin" type="password" inputmode="numeric"
+   maxlength="4" placeholder="Enter your 4-digit  PIN">
+  <button onclick="makeTransfer()">Confirm  Transfer</button>
+  <p id="message"></p>
+ </div>
+
+ <!-- RECEIPT -->
+ <div class="card" id="receipt">
+  <h3>Transaction Receipt</h3>
+  <p id="receiptReference"></p>
+  <p id="receiptRecipient"></p>
+  <p id="receiptAccount"></p>
+  <p id="receiptAmount"></p>
+  <p id="receiptDate"></p>
+  <p class="small">TRANSACTION —  PAYMENT</p>
+  <button onclick="window.print()">Print Receipt</button>
+ </div>
+
+ <!-- HISTORY -->
+ <div class="card">
+  <h3> Transaction History</h3>
+  <div id="history">Loading...</div>
+ </div>
+
 </div>
 
 <a id="customerCare"
  href="mailto:ezeonyeonyeka60@gmail.com?subject=Global%20Banking%20Simulator%20Support"
  title="Contact Customer Care">🎧</a>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-let demoBalance = 550000;
+const firebaseConfig = {
+ apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
+ authDomain: "global-banking.firebaseapp.com",
+ projectId: "global-banking",
+ storageBucket: "global-banking-demo.firebasestorage.app",
+ messagingSenderId: "564080115912",
+ appId: "1:564080115912:web:75ef04f7868f24f07c65fd",
+ measurementId: "G-WER4GENXEF"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let currentProfile = null;
+
+function $(id){
+ return document.getElementById(id);
+}
 
 function formatMoney(value){
  return "$" + Number(value).toLocaleString("en-US",{
@@ -150,54 +248,351 @@ function formatMoney(value){
  });
 }
 
-function makeTransfer(){
- const recipient = document.getElementById("recipient").value.trim();
- const account = document.getElementById("account").value.trim();
- const amount = Number(document.getElementById("amount").value);
- const message = document.getElementById("message");
-
- if(!recipient || !account || !Number.isFinite(amount) || amount <= 0){
-  message.textContent = "Please enter valid transfer details.";
-  return;
- }
-
- if(amount > demoBalance){
-  message.textContent = "Insufficient balance.";
-  return;
- }
-
- demoBalance -= amount;
- document.getElementById("balance").textContent = formatMoney(demoBalance);
-
- const date = new Date().toLocaleString();
-
- document.getElementById("receiptRecipient").textContent =
-  "Receiver: " + recipient;
- document.getElementById("receiptAccount").textContent =
-  "Demo Account: " + account;
- document.getElementById("receiptAmount").textContent =
-  "Demo Amount: " + formatMoney(amount);
- document.getElementById("receiptDate").textContent =
-  "Date: " + date;
-
- document.getElementById("receipt").style.display = "block";
-
- const history = document.getElementById("history");
- if(history.textContent === "No transactions yet."){
-  history.textContent = "";
- }
-
- const item = document.createElement("div");
- item.className = "transaction";
- item.textContent = recipient + " — " + formatMoney(amount) + " — " + date;
- history.prepend(item);
-
- message.textContent = "transfer completed. money sent.";
-
- document.getElementById("recipient").value = "";
- document.getElementById("account").value = "";
- document.getElementById("amount").value = "";
+function showMessage(id,text){
+ $(id).textContent = text;
 }
+
+async function hashPin(pin){
+ const data = new TextEncoder().encode(pin);
+ const hash = await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(hash))
+  .map(b=>b.toString(16).padStart(2,"0"))
+  .join("");
+}
+
+function validPin(pin){
+ return /^\d{4}$/.test(pin);
+}
+
+function showDashboard(){
+ $("loginCard").style.display = "none";
+ $("registerCard").style.display = "none";
+ $("dashboard").style.display = "block";
+}
+
+function showAuth(){
+ $("loginCard").style.display = "block";
+ $("registerCard").style.display = "block";
+ $("dashboard").style.display = "none";
+}
+
+function renderProfile(){
+ if(!currentProfile || !currentUser)return;
+
+ $("welcome").textContent =
+  "Welcome " + (currentProfile.fullName || currentUser.email);
+
+ $("balance").textContent =
+  formatMoney(currentProfile.balance);
+
+ const hasPin = !!currentProfile.pinHash;
+
+ $("pinSetup").style.display = hasPin ? "none" : "block";
+ $("transferCard").style.display = hasPin ? "block" : "none";
+
+ renderHistory(currentProfile.transactions || []);
+}
+
+function renderHistory(items){
+ const history = $("history");
+ history.textContent = "";
+
+ if(!items.length){
+  history.textContent = "No transactions yet.";
+  return;
+ }
+
+ items.forEach(item=>{
+  const div = document.createElement("div");
+  div.className = "transaction";
+
+  const line1 = document.createElement("strong");
+  line1.textContent = item.recipient || "recipient";
+
+  const line2 = document.createElement("div");
+  line2.textContent =
+   formatMoney(item.amount) + " | " + (item.date || "");
+
+  const line3 = document.createElement("div");
+  line3.textContent = "Reference: " + (item.reference || "");
+
+  div.append(line1,line2,line3);
+  history.appendChild(div);
+ });
+}
+
+async function registerUser(){
+ const name = $("fullName").value.trim();
+ const email = $("registerEmail").value.trim();
+ const password = $("registerPassword").value;
+ const confirm = $("confirmPassword").value;
+ const pin = $("registerPin").value;
+
+ if(!name || !email || !password){
+  alert("Please complete your registration details.");
+  return;
+ }
+
+ if(password !== confirm){
+  alert("Your passwords do not match.");
+  return;
+ }
+
+ if(!validPin(pin)){
+  alert("Your PIN must contain exactly four digits.");
+  return;
+ }
+
+ try{
+  const credential = await auth.createUserWithEmailAndPassword(
+   email,password
+  );
+
+  await credential.user.updateProfile({displayName:name});
+
+  const pinHash = await hashPin(pin);
+
+  const profile = {
+   fullName:name,
+   email:email,
+   balance:550000,
+   pinHash:pinHash,
+   transactions:[],
+   createdAt:new Date().toISOString()
+  };
+
+  await db.collection("users").doc(credential.user.uid).set(profile);
+
+  alert("Your account has been created.");
+ }catch(error){
+  alert("Registration error: " + error.message);
+ }
+}
+
+async function loginUser(){
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
+
+ if(!email || !password){
+  showMessage("authMessage","Enter your email and password.");
+  return;
+ }
+
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(error){
+  showMessage("authMessage","Login error: " + error.message);
+ }
+}
+
+async function resetPassword(){
+ const email = $("loginEmail").value.trim();
+
+ if(!email){
+  alert("Enter your email address in the login email field first.");
+  return;
+ }
+
+ try{
+  await auth.sendPasswordResetEmail(email);
+  alert("Password reset email sent.");
+ }catch(error){
+  alert("Reset error: " + error.message);
+ }
+}
+
+async function loadProfile(user){
+ currentUser = user;
+
+ const ref = db.collection("users").doc(user.uid);
+ const snap = await ref.get();
+
+ if(!snap.exists){
+  currentProfile = {
+   fullName:user.displayName || "",
+   email:user.email,
+   balance:550000,
+   transactions:[]
+  };
+
+  await ref.set({
+   ...currentProfile,
+   createdAt:new Date().toISOString()
+  });
+ }else{
+  currentProfile = snap.data();
+
+  if(typeof currentProfile.balance !== "number"){
+   currentProfile.balance = 550000;
+   await ref.update({balance:550000});
+  }
+ }
+
+ showDashboard();
+ renderProfile();
+}
+
+async function saveNewPin(){
+ const pin = $("newPin").value;
+ const confirm = $("confirmNewPin").value;
+
+ if(!validPin(pin)){
+  showMessage("pinMessage","Enter exactly four digits.");
+  return;
+ }
+
+ if(pin !== confirm){
+  showMessage("pinMessage","The PINs do not match.");
+  return;
+ }
+
+ try{
+  const pinHash = await hashPin(pin);
+
+  await db.collection("users").doc(currentUser.uid).update({
+   pinHash:pinHash
+  });
+
+  currentProfile.pinHash = pinHash;
+  $("newPin").value = "";
+  $("confirmNewPin").value = "";
+
+  renderProfile();
+  showMessage("pinMessage","Your demo PIN has been saved.");
+ }catch(error){
+  showMessage("pinMessage","Could not save PIN: " + error.message);
+ }
+}
+
+async function makeTransfer(){
+ const recipient = $("recipient").value.trim();
+ const account = $("receiverAccount").value.trim();
+ const amount = Number($("amount").value);
+ const pin = $("transferPin").value;
+
+ if(!recipient || !account){
+  showMessage("message","Enter the receiver's demo details.");
+  return;
+ }
+
+ if(!Number.isFinite(amount) || amount <= 0){
+  showMessage("message","Enter a valid amount.");
+  return;
+ }
+
+ if(!validPin(pin)){
+  showMessage("message","Enter your four-digit demo PIN.");
+  return;
+ }
+
+ try{
+  const enteredHash = await hashPin(pin);
+  const ref = db.collection("users").doc(currentUser.uid);
+  const reference = "DEMO-" + Date.now();
+  const date = new Date().toLocaleString();
+
+  const result = await db.runTransaction(async transaction=>{
+   const snap = await transaction.get(ref);
+
+   if(!snap.exists){
+    throw new Error("account not found.");
+   }
+
+   const profile = snap.data();
+
+   if(profile.pinHash !== enteredHash){
+    throw new Error("Incorrect  PIN.");
+   }
+
+   const balance = Number(profile.balance);
+
+   if(amount > balance){
+    throw new Error("Insufficient  balance.");
+   }
+
+   const newBalance = balance - amount;
+
+   const entry = {
+    recipient:recipient,
+    account:account,
+    amount:amount,
+    date:date,
+    reference:reference
+   };
+
+   const transactions = [
+    entry,
+    ...(profile.transactions || [])
+   ].slice(0,50);
+
+   transaction.update(ref,{
+    balance:newBalance,
+    transactions:transactions
+   });
+
+   return {
+    balance:newBalance,
+    transactions:transactions,
+    entry:entry
+   };
+  });
+
+  currentProfile.balance = result.balance;
+  currentProfile.transactions = result.transactions;
+
+  renderProfile();
+  showReceipt(result.entry);
+
+  $("recipient").value = "";
+  $("receiverAccount").value = "";
+  $("amount").value = "";
+  $("transferPin").value = "";
+
+  showMessage("message",
+   " transfer completed.  balance saved successfully.");
+
+ }catch(error){
+  showMessage("message",error.message);
+ }
+}
+
+function showReceipt(entry){
+ $("receipt").style.display = "block";
+ $("receiptReference").textContent =
+  "Reference: " + entry.reference;
+ $("receiptRecipient").textContent =
+  "Receiver: " + entry.recipient;
+ $("receiptAccount").textContent =
+  "account: " + entry.account;
+ $("receiptAmount").textContent =
+  "amount: " + formatMoney(entry.amount);
+ $("receiptDate").textContent =
+  "Date: " + entry.date;
+
+ $("receipt").scrollIntoView({behavior:"smooth"});
+}
+
+async function logoutUser(){
+ try{
+  await auth.signOut();
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(user){
+  try{
+   await loadProfile(user);
+  }catch(error){
+   alert("Could not load your  account: " + error.message);
+  }
+ }else{
+  currentUser = null;
+  currentProfile = null;
+  showAuth();
+ }
+});
 </script>
 
 </body>
