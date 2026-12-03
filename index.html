@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL BANKING SIMULATOR</title>
+<title>GLOBAL BANKING </title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -126,7 +126,7 @@ a{color:#79bdff}
 </header>
 
 <div class="notice">
- EDUCATIONAL SIMULATOR — NO REAL MONEY OR BANK TRANSFERS
+ 
 </div>
 
 <!-- LOGIN -->
@@ -143,7 +143,7 @@ a{color:#79bdff}
 
 <!-- REGISTRATION -->
 <div class="card" id="registerCard">
- <h3>Create Demo Account</h3>
+ <h3>Create Account</h3>
  <input id="fullName" placeholder="Full name">
  <input id="registerEmail" type="email" placeholder="Email address">
  <input id="registerPassword" type="password" placeholder="Create password">
@@ -151,7 +151,7 @@ a{color:#79bdff}
  <input id="registerPin" type="password" inputmode="numeric"
  maxlength="4" placeholder="Create 4-digit demo PIN">
  <button type="button" onclick="registerUser()">Register</button>
- <p class="small">Use a demo PIN only. Never enter a real bank PIN.</p>
+ <p class="small">Use a  PIN only.  enter PIN.</p>
 </div>
 
 <!-- DASHBOARD -->
@@ -159,35 +159,35 @@ a{color:#79bdff}
 
  <div class="card">
   <h3 id="welcome">Welcome</h3>
-  <div class="balance-label">Demo Available Balance</div>
+  <div class="balance-label">Available Balance</div>
   <div class="balance" id="balance">$550,000.00</div>
-  <p class="small">Fictional simulator balance.</p>
+  <p class="small">.</p>
  </div>
 
  <!-- PIN SETUP -->
  <div class="card" id="pinSetup">
-  <h3>Set Your Demo PIN</h3>
-  <p class="small">Create a four-digit demo PIN before using the transfer simulator.</p>
+  <h3>Set Your  PIN</h3>
+  <p class="small">Create a four-digit PIN before using the transfer.</p>
   <input id="newPin" type="password" inputmode="numeric"
    maxlength="4" placeholder="Enter new 4-digit PIN">
   <input id="confirmNewPin" type="password" inputmode="numeric"
    maxlength="4" placeholder="Confirm demo PIN">
-  <button type="button" onclick="saveNewPin()">Save Demo PIN</button>
+  <button type="button" onclick="saveNewPin()">Save PIN</button>
   <p id="pinMessage"></p>
  </div>
 
  <!-- TRANSFER -->
  <div class="card" id="transferCard">
-  <h3>Demo Transfer</h3>
+  <h3> Transfer now</h3>
   <input id="recipient" placeholder="Receiver name">
   <input id="receiverAccount" inputmode="numeric"
-   placeholder="Receiver demo account number">
+   placeholder="Receiver  account number">
   <input id="amount" type="number" min="0.01" step="0.01"
    placeholder="Amount in USD">
   <input id="transferPin" type="password" inputmode="numeric"
    maxlength="4" placeholder="Enter your 4-digit demo PIN">
   <button type="button" id="transferButton" onclick="makeTransfer()">
-   Confirm Demo Transfer
+   Confirm Transfer
   </button>
   <p id="message"></p>
  </div>
@@ -200,20 +200,20 @@ a{color:#79bdff}
 
  <!-- RECEIPT -->
  <div class="card" id="receipt">
-  <h3>Demo Transaction Receipt</h3>
+  <h3>Transaction Receipt</h3>
   <p id="receiptReference"></p>
   <p id="receiptRecipient"></p>
   <p id="receiptAccount"></p>
   <p id="receiptAmount"></p>
   <p id="receiptDate"></p>
   <p id="receiptStatus"></p>
-  <p class="small">SIMULATED TRANSACTION — NOT PROOF OF PAYMENT</p>
-  <button type="button" onclick="window.print()">Print Demo Receipt</button>
+  <p class="small"> TRANSACTION —PROOF OF PAYMENT</p>
+  <button type="button" onclick="window.print()">Print Receipt</button>
  </div>
 
  <!-- HISTORY -->
  <div class="card">
-  <h3>Demo Transaction History</h3>
+  <h3>Transaction History</h3>
   <div id="history">Loading...</div>
  </div>
 
@@ -544,8 +544,12 @@ async function makeTransfer(){
 
    // The third transaction is pending.
    // The first two and later transactions are completed.
-   const transferNumber = oldTransactions.length + 1;
-   const isPending = transferNumber === 3;
+   const completedCount = oldTransactions.filter(
+ item => item.status === "COMPLETED"
+).length;
+
+const isPending = completedCount >= 2;
+ 
 
    const entry = {
     recipient:recipient,
