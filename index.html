@@ -4,732 +4,373 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL BANKING </title>
+<title>GLOBAL BANKING DEMO</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
  font-family:Arial,sans-serif;
  background:#071225;
  color:#f4f7ff;
- min-height:100vh
+ padding:18px;
 }
-
 header{
  background:#101f39;
  padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap
+ border-radius:12px;
+ text-align:center;
+ margin-bottom:20px;
 }
-
-.logo{font-size:19px;font-weight:bold;color:#65c9ff}
-
+h1{font-size:23px;color:#55b5ff}
 .demo{
- background:#503d13;
- color:#ffdf83;
- padding:9px 12px;
+ background:#513b13;
+ color:#ffe5a0;
+ padding:10px;
+ text-align:center;
  border-radius:8px;
- font-size:12px;
- font-weight:bold
+ margin-bottom:18px;
 }
-
-.container{max-width:950px;margin:30px auto;padding:15px}
-
-h1{font-size:25px;margin-bottom:12px}
-h3{margin-bottom:15px}
-
-.muted{color:#9eacc3;font-size:14px;line-height:1.6}
-
 .card{
- background:#101f39;
- border:1px solid #263958;
- border-radius:14px;
- padding:22px;
- margin-top:20px
+ background:#12233e;
+ padding:18px;
+ border-radius:12px;
+ margin-bottom:16px;
 }
-
-.balance{
- margin-top:20px;
- padding:20px;
- background:#071b35;
- border:1px solid #263958;
- border-radius:12px
-}
-
-.amount{
- font-size:36px;
- font-weight:900;
- margin:15px 0;
- overflow-wrap:anywhere;
- color:#65c9ff
-}
-
-input{
+h2{font-size:17px;margin-bottom:14px}
+input,button{
  width:100%;
- padding:14px;
- margin:10px 0;
- border-radius:9px;
- border:1px solid #344968;
- background:#071225;
- color:white;
- font-size:15px
+ padding:13px;
+ border-radius:7px;
+ margin-top:10px;
+ border:1px solid #344969;
+ font-size:15px;
 }
-
+input{background:#09172b;color:white}
 button{
- width:100%;
- padding:14px;
- border:0;
- border-radius:9px;
- background:#087eae;
+ background:#1686e9;
  color:white;
+ border:0;
  font-weight:bold;
  cursor:pointer;
- margin-top:10px
 }
-
-button:disabled{opacity:.6;cursor:not-allowed}
-.secondary{background:#243a58}
-
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:18px;
- margin-top:20px
+button.reject{background:#a83242}
+button.secondary{background:#344969}
+.balance{
+ font-size:30px;
+ font-weight:900;
+ color:#52c4ff;
+ margin-top:10px;
 }
-
-.hidden{display:none!important}
-
-.notice{
- margin-top:20px;
- padding:15px;
- border:1px solid #725c28;
- border-radius:10px;
- color:#ffdf83;
- background:#302817;
- font-size:13px;
- line-height:1.6
-}
-
-.receipt{
- background:white;
- color:#172033;
- border:2px dashed #087eae;
- border-radius:12px;
- padding:20px;
- margin-top:20px
-}
-
-.receipt h3{color:#087eae;text-align:center}
-
-.receipt-label{
- text-align:center;
- color:#9a6200;
- font-weight:bold;
- margin-bottom:18px
-}
-
-.receipt-row{
- display:flex;
- justify-content:space-between;
- gap:12px;
+.status{font-weight:bold;color:#ffc95e}
+.success{color:#55e5a0}
+.item{
  padding:12px 0;
- border-bottom:1px solid #ddd;
- font-size:13px
+ border-bottom:1px solid #344969;
+ line-height:1.7;
 }
-
-.receipt-row span:last-child{
- text-align:right;
- overflow-wrap:anywhere
-}
-
-.transaction{
- display:flex;
- justify-content:space-between;
- gap:12px;
- padding:14px 0;
- border-bottom:1px solid #263958;
- font-size:13px
-}
-
-footer{
- text-align:center;
- padding:25px;
- color:#8292aa;
- font-size:12px
-}
-
-@media print{
- body *{visibility:hidden}
- #receipt,#receipt *{visibility:visible}
- #receipt{
-  display:block!important;
-  position:absolute;
-  left:0;
-  top:0;
-  width:100%;
-  color:#172033;
-  background:white
- }
- #receipt button{display:none}
-}
+.hidden{display:none}
+small{color:#aabbd2}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">GLOBAL BANKING</div>
- 
+<h1>GLOBAL BANKING</h1>
+
 </header>
 
-<main class="container">
+<div class="demo">
 
-<section id="welcome">
 
- <h1>Welcome</h1>
- <p class="muted">Create an account or log in to your Account.</p>
+<div id="setup" class="card">
+<h2>Create account</h2>
+<input id="fullname" placeholder="Full name">
+<input id="account" placeholder="account number">
+<input id="pin" type="password" maxlength="4"
+placeholder="Create 4-digit  PIN">
+<button onclick="register()">Create Account</button>
+<button class="secondary" onclick="showLogin()">Already registered? Login</button>
+</div>
 
- <div class="card">
-  <h3>Create Account</h3>
+<div id="login" class="card hidden">
+<h2> Login</h2>
+<input id="loginAccount" placeholder=" account number">
+<input id="loginPin" type="password" maxlength="4"
+placeholder=" PIN">
+<button onclick="login()">Login</button>
+<button class="secondary" onclick="showSetup()">Create account</button>
+</div>
 
-  <input id="signupName" type="text" placeholder="Enter your full name">
-  <input id="signupEmail" type="email" placeholder="Email address">
-  <input id="signupPassword" type="password" placeholder="Password (at least 8 characters)">
-  <input id="confirmPassword" type="password" placeholder="Confirm password">
+<div id="dashboard" class="hidden">
 
-  <button id="signupBtn">Create Account</button>
- </div>
+<div class="card">
+<h2 id="welcome"></h2>
+<small>ACCOUNT BALANCE</small>
+<div class="balance" id="balance"></div>
+<p id="transferCount"></p>
+</div>
 
- <div class="card">
-  <h3>Login</h3>
+<div class="card">
+<h2>Transfer</h2>
+<input id="receiver" placeholder="Receiver name">
+<input id="receiverAccount" placeholder="Receiver account number">
+<input id="amount" type="number" placeholder="Amount">
+<input id="confirmPin" type="password" maxlength="4"
+placeholder="Confirm demo PIN">
+<button onclick="transfer()">Continue Transfer</button>
+<p id="message"></p>
+</div>
 
-  <input id="loginEmail" type="email" placeholder="Email address">
-  <input id="loginPassword" type="password" placeholder="Password">
+<div class="card">
+<h2>Transaction History</h2>
+<div id="history"></div>
+</div>
 
-  <button id="loginBtn">Login</button>
-  <button class="secondary" id="resetBtn">Reset Password</button>
- </div>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
 
- <div class="notice">
-  This is an online banking .
-  
- </div>
+<div id="admin" class="hidden">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p>Pending transactions</p>
+<div id="pending"></div>
+<button class="secondary" onclick="adminLogout()">Close Admin</button>
+</div>
+</div>
 
-</section>
+<div class="card">
+<h2>Admin access</h2>
+<input id="adminEmail" placeholder="Admin email">
+<button onclick="adminLogin()">Open admin panel</button>
+<small>This local check is not secure authentication.</small>
+</div>
 
-<section id="dashboard" class="hidden">
+<script>
+const ADMIN_EMAIL="ezeonyeernest1@gmail.com";
+const KEY="globalBankingDemoV1";
 
- <div class="card">
+let data=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"pending":[]}');
+let current=null;
 
-  <h1 id="welcomeName">Welcome!</h1>
-  <p class="muted">Welcome back to your account.</p>
-
-  <div class="balance">
-   <p> ACCOUNT BALANCE</p>
-   <div class="amount" id="balance">$550,000.00</div>
-   <p class="muted">Balance</p>
-  </div>
-
- </div>
-
- <div class="cards">
-
-  <div class="card">
-   <h3>Transfer</h3>
-
-   <input id="recipient" type="text" placeholder="Recipient name">
-
-   <input
-    id="recipientAccount"
-    type="text"
-    inputmode="numeric"
-    maxlength="10"
-    placeholder="Receiver account number"
-   >
-
-   <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount">
-
-   <button id="transferBtn">Transfer Now</button>
-  </div>
-
-  <div class="card">
-   <h3>Account Information</h3>
-
-   <p class="muted">Account holder:</p>
-   <p id="accountName"></p>
-
-   <br>
-
-   <p class="muted">Signed in as:</p>
-   <p id="accountEmail"></p>
-
-   <button class="secondary" id="logoutBtn">Logout</button>
-  </div>
-
- </div>
-
- <div id="receipt" class="receipt hidden">
-
-  <h3>TRANSFER RECEIPT</h3>
-  <p class="receipt-label">TRANSACTION</p>
-
-  <div class="receipt-row">
-   <span>Sender</span>
-   <span id="receiptSender"></span>
-  </div>
-
-  <div class="receipt-row">
-   <span>Recipient</span>
-   <span id="receiptRecipient"></span>
-  </div>
-
-  <div class="receipt-row">
-   <span>Receiver Account Number</span>
-   <span id="receiptAccount"></span>
-  </div>
-
-  <div class="receipt-row">
-   <span>Amount</span>
-   <span id="receiptAmount"></span>
-  </div>
-
-  <div class="receipt-row">
-   <span>Date</span>
-   <span id="receiptDate"></span>
-  </div>
-
-  <div class="receipt-row">
-   <span>Reference</span>
-   <span id="receiptReference"></span>
-  </div>
-
-  <button id="printReceipt">Print Receipt</button>
- </div>
-
- <div class="card">
-  <h3> Transaction History</h3>
-  <div id="history" class="muted">No transactions yet.</div>
- </div>
-
- <div class="notice">
-  All balances and transactions shown here .
-  
- </div>
-
-</section>
-
-</main>
-
-<footer>GLOBAL BANKING  ·</footer>
-
-<script type="module">
-
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged,
- sendPasswordResetEmail,
- updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- getDoc,
- setDoc,
- runTransaction
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
- authDomain: "global-banking-demo.firebaseapp.com",
- projectId: "global-banking-demo",
- storageBucket: "global-banking-demo.firebasestorage.app",
- messagingSenderId: "564080115912",
- appId: "1:564080115912:web:75ef04f7868f24f07c65fd",
- measurementId: "G-WER4GENXEF"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-let currentData = null;
-
-function showLogin(){
- $("welcome").classList.remove("hidden");
- $("dashboard").classList.add("hidden");
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
 }
 
-function showDashboard(){
- $("welcome").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
+function money(n){
+ return "₦"+Number(n).toLocaleString("en-NG");
 }
 
-function money(value){
- return new Intl.NumberFormat("en-US",{
-  style:"currency",
-  currency:"USD"
- }).format(value);
+function show(id){
+ ["setup","login","dashboard","admin"].forEach(x=>{
+ document.getElementById(x).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
 }
 
-function userDoc(uid){
- return doc(db,"users",uid);
-}
+function showLogin(){show("login")}
+function showSetup(){show("setup")}
 
-// CREATE ACCOUNT
+function register(){
+ let name=document.getElementById("fullname").value.trim();
+ let account=document.getElementById("account").value.trim();
+ let pin=document.getElementById("pin").value;
 
-$("signupBtn").onclick = async()=>{
-
- const fullName = $("signupName").value.trim();
- const email = $("signupEmail").value.trim();
- const password = $("signupPassword").value;
- const confirm = $("confirmPassword").value;
-
- if(!fullName){
-  alert("Please enter your full name.");
-  return;
+ if(!name||!account||!/^\d{4}$/.test(pin)){
+ alert("Enter your name,  account number and 4-digit PIN.");
+ return;
  }
 
- if(!email || password.length < 8){
-  alert("Enter a valid email and a password of at least 8 characters.");
-  return;
+ if(data.users.some(u=>u.account===account)){
+ alert("account already exists.");
+ return;
  }
 
- if(password !== confirm){
-  alert("Passwords do not match.");
-  return;
- }
-
- $("signupBtn").disabled = true;
-
- try{
-
-  const result = await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  await updateProfile(result.user,{
-   displayName:fullName
-  });
-
-  await setDoc(userDoc(result.user.uid),{
-   displayName:fullName,
-   balance:550000,
-   transactions:[]
-  });
-
-  alert("GLOBAL BANK account created successfully.");
-
- }catch(error){
-
-  alert("Signup error: "+error.message);
-
- }finally{
-
-  $("signupBtn").disabled = false;
-
- }
-
-};
-
-// LOGIN
-
-$("loginBtn").onclick = async()=>{
-
- const email = $("loginEmail").value.trim();
- const password = $("loginPassword").value;
-
- if(!email || !password){
-  alert("Enter your email and password.");
-  return;
- }
-
- try{
-
-  await signInWithEmailAndPassword(auth,email,password);
-
- }catch(error){
-
-  alert("Login error: "+error.message);
-
- }
-
-};
-
-// RESET PASSWORD
-
-$("resetBtn").onclick = async()=>{
-
- const email = $("loginEmail").value.trim();
-
- if(!email){
-  alert("Enter your email in the login email box first.");
-  return;
- }
-
- try{
-
-  await sendPasswordResetEmail(auth,email);
-  alert("Password reset email sent. Check your inbox.");
-
- }catch(error){
-
-  alert("Reset error: "+error.message);
-
- }
-
-};
-
-// LOAD ACCOUNT
-
-async function loadAccount(user){
-
- try{
-
-  const ref = userDoc(user.uid);
-  const snap = await getDoc(ref);
-
-  if(!snap.exists()){
-
-   currentData = {
-    displayName:user.displayName || "",
-    balance:550000,
-    transactions:[]
-   };
-
-   await setDoc(ref,currentData);
-
-  }else{
-
-   currentData = snap.data();
-
-   if(typeof currentData.balance !== "number"){
-    currentData.balance = 550000;
-   }
-
-   if(!Array.isArray(currentData.transactions)){
-    currentData.transactions = [];
-   }
-
-  }
-
-  const displayName =
-   currentData.displayName ||
-   user.displayName ||
-   (user.email ? user.email.split("@")[0] : "User");
-
-  $("welcomeName").textContent = "Welcome, "+displayName+"!";
-  $("accountName").textContent = displayName;
-  $("accountEmail").textContent = user.email || "user";
-
-  $("receipt").classList.add("hidden");
-
-  render();
-  showDashboard();
-
- }catch(error){
-
-  alert("Could not load Global banking account: "+error.message);
-
- }
-
-}
-
-// DISPLAY BALANCE AND HISTORY
-
-function render(){
-
- if(!currentData)return;
-
- $("balance").textContent = money(currentData.balance);
-
- const history = $("history");
- history.replaceChildren();
-
- if(!currentData.transactions.length){
-  history.textContent = "No transactions yet.";
-  return;
- }
-
- currentData.transactions.forEach(item=>{
-
-  const row = document.createElement("div");
-  row.className = "transaction";
-
-  const left = document.createElement("span");
-  left.textContent =
-   "To: "+item.recipient+
-   " · Account: "+item.recipientAccount+
-   " · "+item.date;
-
-  const right = document.createElement("strong");
-  right.textContent = money(item.amount);
-
-  row.append(left,right);
-  history.appendChild(row);
-
+ data.users.push({
+ name,account,pin,
+ balance:550000,
+ transfers:0,
+ history:[]
  });
 
+ save();
+ alert(" account created!");
+ show("login");
 }
 
-// DEMO TRANSFER
+function login(){
+ let account=document.getElementById("loginAccount").value.trim();
+ let pin=document.getElementById("loginPin").value;
 
-$("transferBtn").onclick = async()=>{
+ let user=data.users.find(u=>u.account===account&&u.pin===pin);
 
- if(!currentData || !auth.currentUser)return;
-
- const recipient = $("recipient").value.trim();
- const recipientAccount = $("recipientAccount").value.trim();
- const amount = Number($("amount").value);
-
- if(
-  !recipient ||
-  !/^\d{10}$/.test(recipientAccount) ||
-  !Number.isFinite(amount) ||
-  amount <= 0
- ){
-
-  alert("Enter the recipient name, a 10-digit demo account number and a valid amount.");
-  return;
-
+ if(!user){
+ alert("Incorrect  account or PIN.");
+ return;
  }
 
- if(amount > currentData.balance){
-  alert("Insufficient demo balance.");
-  return;
+ current=user;
+ render();
+ show("dashboard");
+}
+
+function render(){
+ if(!current)return;
+
+ document.getElementById("welcome").textContent=
+ "Welcome "+current.name;
+
+ document.getElementById("balance").textContent=
+ money(current.balance);
+
+ document.getElementById("transferCount").textContent=
+ "Completed transfers: "+current.transfers;
+
+ document.getElementById("history").innerHTML=
+ current.history.length?current.history.map(t=>`
+ <div class="item">
+ <b>${t.receiver}</b><br>
+ Receiver account: ${t.receiverAccount}<br>
+ Amount: ${money(t.amount)}<br>
+ Status: <span class="${t.status==="APPROVED"?"success":"status"}">${t.status}</span><br>
+ Reference: ${t.reference}<br>
+ <small>${t.date}</small>
+ </div>`).join(""):"No transactions yet.";
+}
+
+function transfer(){
+ if(!current)return;
+
+ let receiver=document.getElementById("receiver").value.trim();
+ let receiverAccount=document.getElementById("receiverAccount").value.trim();
+ let amount=Number(document.getElementById("amount").value);
+ let pin=document.getElementById("confirmPin").value;
+
+ let message=document.getElementById("message");
+
+ if(pin!==current.pin){
+ message.textContent="Incorrect  PIN.";
+ return;
  }
 
- const date = new Date().toLocaleString();
- const reference = "DEMO-"+Date.now();
+ if(!receiver||!receiverAccount||!amount||amount<=0){
+ message.textContent="Complete all fields.";
+ return;
+ }
 
- const transaction = {
-  recipient,
-  recipientAccount,
-  amount,
-  date,
-  reference
+ if(amount>current.balance){
+ message.textContent="Insufficient balance.";
+ return;
+ }
+
+ let transaction={
+ id:Date.now(),
+ receiver,
+ receiverAccount,
+ amount,
+ status:"APPROVED",
+ reference:"-"+Date.now(),
+ date:new Date().toLocaleString()
  };
 
- $("transferBtn").disabled = true;
-
- try{
-
-  const ref = userDoc(auth.currentUser.uid);
-
-  const updated = await runTransaction(db,async firestoreTransaction=>{
-
-   const snap = await firestoreTransaction.get(ref);
-
-   if(!snap.exists()){
-    throw new Error("Demo account record was not found.");
-   }
-
-   const data = snap.data();
-   const balance = Number(data.balance);
-
-   if(!Number.isFinite(balance) || balance < amount){
-    throw new Error("Insufficient demo balance.");
-   }
-
-   const newData = {
-    balance:balance-amount,
-    transactions:[
-     transaction,
-     ...(Array.isArray(data.transactions)?data.transactions:[])
-    ].slice(0,50)
-   };
-
-   firestoreTransaction.update(ref,newData);
-
-   return {
-    ...data,
-    ...newData
-   };
-
-  });
-
-  currentData = updated;
-
-  render();
-
-  $("receiptSender").textContent =
-   auth.currentUser.displayName ||
-   auth.currentUser.email ||
-   "Demo User";
-
-  $("receiptRecipient").textContent = recipient;
-  $("receiptAccount").textContent = recipientAccount;
-  $("receiptAmount").textContent = money(amount);
-  $("receiptDate").textContent = date;
-  $("receiptReference").textContent = reference;
-
-  $("receipt").classList.remove("hidden");
-
-  $("recipient").value = "";
-  $("recipientAccount").value = "";
-  $("amount").value = "";
-
-  $("receipt").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
-
- }catch(error){
-
-  alert("Could not save demo transaction: "+error.message);
-
- }finally{
-
-  $("transferBtn").disabled = false;
-
+ if(current.transfers>=2){
+ transaction.status="PENDING";
+ data.pending.push({
+ account:current.account,
+ transaction
+ });
+ message.textContent="Third transfer submitted for admin approval.";
+ }else{
+ current.balance-=amount;
+ current.transfers++;
+ current.history.unshift(transaction);
+ message.textContent="transfer completed successfully.";
  }
 
-};
+ save();
+ render();
+}
 
-// PRINT RECEIPT
+function adminLogin(){
+ let email=document.getElementById("adminEmail").value.trim();
 
-$("printReceipt").onclick = ()=>window.print();
-
-// LOGOUT
-
-$("logoutBtn").onclick = async()=>{
-
- try{
-  await signOut(auth);
- }catch(error){
-  alert("Logout error: "+error.message);
+ if(email.toLowerCase()!==ADMIN_EMAIL){
+ alert("Admin email not recognized.");
+ return;
  }
 
-};
+ alert("Local admin panel opened. This is not secure access.");
+ renderPending();
+ show("admin");
+}
 
-// AUTHENTICATION LISTENER
+function renderPending(){
+ let container=document.getElementById("pending");
 
-onAuthStateChanged(auth,user=>{
+ if(!data.pending.length){
+ container.innerHTML="<p>No pending transactions.</p>";
+ return;
+ }
+
+ container.innerHTML=data.pending.map((p,i)=>`
+ <div class="item">
+ <b>${p.transaction.receiver}</b><br>
+ User account: ${p.account}<br>
+ Receiver account: ${p.transaction.receiverAccount}<br>
+ Amount: ${money(p.transaction.amount)}<br>
+ Status: <span class="status">PENDING</span>
+ <button onclick="approve(${i})">Approve transaction</button>
+ <button class="reject" onclick="reject(${i})">Reject rtransaction</button>
+ </div>
+ `).join("");
+}
+
+function approve(i){
+ let p=data.pending[i];
+ let user=data.users.find(u=>u.account===p.account);
+
+ if(!user||user.balance<p.transaction.amount){
+ alert("Unable to approve this transaction.");
+ return;
+ }
+
+ user.balance-=p.transaction.amount;
+ user.transfers++;
+ p.transaction.status="APPROVED";
+ user.history.unshift(p.transaction);
+
+ data.pending.splice(i,1);
+ save();
+ renderPending();
+ alert("transaction approved.");
+}
+
+function reject(i){
+ let p=data.pending[i];
+ let user=data.users.find(u=>u.account===p.account);
 
  if(user){
-  loadAccount(user);
- }else{
-  currentData = null;
-  showLogin();
+ p.transaction.status="REJECTED";
+ user.history.unshift(p.transaction);
  }
 
-});
+ data.pending.splice(i,1);
+ save();
+ renderPending();
+ alert("transaction rejected.");
+}
 
+function logout(){
+ current=null;
+ show("login");
+}
+
+function adminLogout(){
+ show("login");
+}
+
+show("setup");
 </script>
 
 </body>
- </html>
-                                  
+</html>
