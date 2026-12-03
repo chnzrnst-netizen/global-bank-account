@@ -224,7 +224,20 @@ hr{border:0;border-top:1px solid #344966;margin:13px 0}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
   
+const firebaseConfig = {
+  apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
+  authDomain: "global-banking-demo.firebaseapp.com",
+  projectId: "global-banking-demo",
+  storageBucket: "global-banking-demo.firebasestorage.app",
+  messagingSenderId: "564080115912",
+  appId: "1:564080115912:web:75ef04f7868f24f07c65fd",
+  measurementId: "G-WER4GENXEF"
+};
 
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
 
 let user = null;
 let demoBalance = 550000;
