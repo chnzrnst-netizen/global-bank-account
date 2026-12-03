@@ -221,6 +221,9 @@ hr{border:0;border-top:1px solid #344966;margin:13px 0}
 </div>
 
 <script>
+  
+
+
 let user = null;
 let demoBalance = 550000;
 let transferCount = 0;
@@ -249,35 +252,37 @@ function registerUser(){
   alert("Please fill all fields.");
   return;
  }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Enter a valid email address.");
+  return;
+ }
+
  if(password !== confirm){
   alert("Passwords do not match.");
   return;
  }
+
  if(!/^\d{4}$/.test(pin)){
-  alert(" PIN must contain exactly 4 digits.");
+  alert("PIN must contain exactly 4 digits.");
   return;
  }
 
  user = {name,email,pin};
- demoBalance = 550000;
+ Balance = 550000;
  transferCount = 0;
  transactions = [];
 
  document.getElementById("register").classList.add("hidden");
+ document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
+
  updateDashboard();
- alert(" account created!");
+ alert("la account created successfully!");
 }
 
 function loginUser(){
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
-
- if(!email || !password){
-  alert("Enter your login details.");
-  return;
- }
- alert("This simple preview does not save accounts between sessions. Create a account to try it.");
+ alert("This preview does not save accounts between sessions. Create a new  account to continue.");
 }
 
 function logout(){
@@ -305,29 +310,31 @@ function makeTransfer(){
   alert("Enter valid  transfer details.");
   return;
  }
+
  if(pin !== user.pin){
   alert("Incorrect  PIN.");
   return;
  }
+
  if(amount > Balance){
   alert("Insufficient balance.");
   return;
  }
 
  transferCount++;
-
  const pending = transferCount === 3;
- const reference = + Date.now();
 
  if(!pending){
   Balance -= amount;
  }
 
  const transaction = {
-  name,account,amount,
+  name,
+  account,
+  amount,
   status: pending ? "PENDING REVIEW" : "COMPLETED ",
   date: new Date().toLocaleString(),
-  reference
+  reference: "-" + Date.now()
  };
 
  transactions.unshift(transaction);
@@ -336,8 +343,8 @@ function makeTransfer(){
 
  document.getElementById("transferNote").textContent =
   pending
-  ? "This is a pending transaction. No payment has been made."
-  : "transaction completed.
+  ? "Pending review. No payment has been made."
+  : " transaction completed. .";
 
  document.getElementById("receiverName").value = "";
  document.getElementById("receiverAccount").value = "";
@@ -347,6 +354,7 @@ function makeTransfer(){
 
 function renderHistory(){
  const history = document.getElementById("history");
+
  if(!transactions.length){
   history.textContent = "No transactions yet.";
   return;
@@ -388,12 +396,17 @@ function openSupport(){
 
 function closeSupport(){
  document.getElementById("support").classList.add("hidden");
- if(user) document.getElementById("dashboard").classList.remove("hidden");
- else document.getElementById("register").classList.remove("hidden");
+
+ if(user){
+  document.getElementById("dashboard").classList.remove("hidden");
+ }else{
+  document.getElementById("register").classList.remove("hidden");
+ }
 }
 
 function sendSupportMessage(){
  const message = document.getElementById("supportMessage").value.trim();
+
  if(!message){
   alert("Type a message first.");
   return;
@@ -407,11 +420,12 @@ function sendSupportMessage(){
 
  document.getElementById("supportMessage").value = "";
  renderCustomerMessages();
- alert("Your message has been added to the local inbox.");
+ alert(" message saved in this browser.");
 }
 
 function renderCustomerMessages(){
  const area = document.getElementById("customerMessages");
+
  area.innerHTML = supportMessages.map(m=>`
   <div class="message">
    <b>You:</b> ${escapeText(m.message)}
@@ -432,12 +446,17 @@ function openAdmin(){
 
 function closeAdmin(){
  document.getElementById("admin").classList.add("hidden");
- if(user) document.getElementById("dashboard").classList.remove("hidden");
- else document.getElementById("register").classList.remove("hidden");
+
+ if(user){
+  document.getElementById("dashboard").classList.remove("hidden");
+ }else{
+  document.getElementById("register").classList.remove("hidden");
+ }
 }
 
 function renderAdminMessages(){
  const area = document.getElementById("adminMessages");
+
  area.innerHTML = supportMessages.map((m,i)=>`
   <div class="message">
    <b>Message ${i+1}</b><br>
@@ -455,10 +474,12 @@ function selectMessage(i){
 
 function replySupport(){
  const reply = document.getElementById("replyText").value.trim();
+
  if(selectedMessage < 0 || !supportMessages[selectedMessage]){
   alert("Select a message first.");
   return;
  }
+
  if(!reply){
   alert("Type a reply first.");
   return;
@@ -467,15 +488,16 @@ function replySupport(){
  supportMessages[selectedMessage].reply = reply;
  document.getElementById("replyText").value = "";
  renderAdminMessages();
- alert("reply saved in this browser.");
+ alert(" reply saved.");
 }
 
 function escapeText(value){
  return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[char]));
-}
-</script>
-
-</body>
-</html>
+ }
+ 
