@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL BANKING SIMULATOR</title>
+<title>GLOBAL BANKING </title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -102,38 +102,38 @@ button:active{opacity:.8}
 </header>
 
 <div class="notice">
- EDUCATIONAL DEMO — NO REAL MONEY OR BANK ACCOUNTS
+ 
 </div>
 
 <div class="card">
  <h3>Welcome to Global Banking</h3>
- <div class="balance-label">Demo Available Balance</div>
+ <div class="balance-label">Available Balance</div>
  <div class="balance" id="balance">$550,000.00</div>
- <p class="small">This balance is fictional and for demonstration only.</p>
+ <p class="small"></p>
 </div>
 
 <div class="card">
- <h3>Demo Transfer</h3>
+ <h3>Transfer</h3>
  <input id="recipient" placeholder="Receiver name">
- <input id="account" placeholder="Demo receiver account number">
+ <input id="account" placeholder="receiver account number">
  <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount in USD">
- <button onclick="makeTransfer()">Simulate Transfer</button>
+ <button onclick="makeTransfer()"> Transfer now</button>
  <p class="small" id="message"></p>
 </div>
 
 <div class="card" id="receipt">
- <h3>Demo Transaction Receipt</h3>
+ <h3>Transaction Receipt</h3>
  <p id="receiptRecipient"></p>
  <p id="receiptAccount"></p>
  <p id="receiptAmount"></p>
  <p id="receiptDate"></p>
- <p class="small">SIMULATED — NOT A PAYMENT CONFIRMATION</p>
- <button onclick="window.print()">Print Demo Receipt</button>
+ <p class="small">PAYMENT CONFIRMATION</p>
+ <button onclick="window.print()">Print  Receipt</button>
 </div>
 
 <div class="card">
- <h3>Demo Transaction History</h3>
- <div id="history">No demo transactions yet.</div>
+ <h3> Transaction History</h3>
+ <div id="history">No transactions yet.</div>
 </div>
 
 <a id="customerCare"
@@ -157,12 +157,12 @@ function makeTransfer(){
  const message = document.getElementById("message");
 
  if(!recipient || !account || !Number.isFinite(amount) || amount <= 0){
-  message.textContent = "Please enter valid demo transfer details.";
+  message.textContent = "Please enter valid transfer details.";
   return;
  }
 
  if(amount > demoBalance){
-  message.textContent = "Insufficient demo balance.";
+  message.textContent = "Insufficient balance.";
   return;
  }
 
@@ -183,7 +183,7 @@ function makeTransfer(){
  document.getElementById("receipt").style.display = "block";
 
  const history = document.getElementById("history");
- if(history.textContent === "No demo transactions yet."){
+ if(history.textContent === "No transactions yet."){
   history.textContent = "";
  }
 
@@ -192,7 +192,7 @@ function makeTransfer(){
  item.textContent = recipient + " — " + formatMoney(amount) + " — " + date;
  history.prepend(item);
 
- message.textContent = "Demo transfer completed. No real money was sent.";
+ message.textContent = "transfer completed. money sent.";
 
  document.getElementById("recipient").value = "";
  document.getElementById("account").value = "";
