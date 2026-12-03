@@ -4,517 +4,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL BANKING -</title>
-
+<title>GLOBAL BANKING </title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;
- background:#071225;
- color:#f4f7ff;
- min-height:100vh;
-}
-header{
- background:#101f39;
- padding:16px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
-}
-header h2{font-size:19px}
-.support-logo{
- border:1px solid #42618a;
- background:#18385b;
- color:white;
- padding:7px 9px;
- border-radius:20px;
- font-size:12px;
- cursor:pointer;
- white-space:nowrap;
-}
-.demo-banner{
- background:#6d4a0b;
- color:#fff2c8;
- text-align:center;
- padding:8px;
- font-size:11px;
- font-weight:bold;
-}
-.container{
- max-width:480px;
- margin:20px auto;
- padding:15px;
-}
-.card{
- background:#122440;
- padding:18px;
- border-radius:13px;
- margin-bottom:15px;
- border:1px solid #263e60;
-}
-h3{margin-bottom:14px}
-input,button,textarea{
- width:100%;
- padding:13px;
- border-radius:8px;
- border:1px solid #3b5273;
- margin:7px 0;
- font-size:14px;
-}
-input,textarea{
- background:#08172c;
- color:white;
-}
-button{
- background:#1769d2;
- color:white;
- border:none;
- font-weight:bold;
- cursor:pointer;
-}
-button.secondary{background:#344966}
-button.danger{background:#9b3434}
-.small{font-size:12px;color:#aebed4}
-.balance{
- font-size:30px;
- font-weight:900;
- margin:10px 0;
- color:#65d6a1;
-}
+body{font-family:Arial,sans-serif;background:#071225;color:#f4f7ff;min-height:100vh}
+header{background:#101f39;padding:20px;text-align:center}
+header h2{color:#55b8ff}
+main{max-width:480px;margin:25px auto;padding:16px}
+.card{background:#122440;padding:22px;border-radius:14px;margin-bottom:18px}
+h3{margin-bottom:16px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #405775;border-radius:8px;background:#09182d;color:white}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#1688e8;color:white;font-weight:bold;font-size:15px}
+button.secondary{background:#344761}
+a{color:#55b8ff;cursor:pointer}
+.balance{font-size:30px;font-weight:900;color:#65c5ff;margin-top:12px}
+.small{font-size:13px;color:#b7c6da;margin-top:12px}
 .hidden{display:none}
-.transaction{
- background:#0a1b32;
- padding:12px;
- border-radius:8px;
- margin:8px 0;
- font-size:13px;
-}
-.status{color:#ffd36a;font-weight:bold}
-.status.done{color:#65d6a1}
-hr{border:0;border-top:1px solid #344966;margin:13px 0}
-.message{
- background:#0a1b32;
- padding:10px;
- border-radius:8px;
- margin:8px 0;
- font-size:13px;
-}
-.receipt{
- background:white;
- color:#111;
- padding:16px;
- border-radius:8px;
- margin-top:12px;
-}
-.receipt p{margin:8px 0;font-size:13px}
-@media print{
- body *{visibility:hidden}
- #receipt,#receipt *{visibility:visible}
- #receipt{position:absolute;left:0;top:0;width:100%}
-}
+.notice{background:#243a59;padding:12px;border-radius:8px;margin-bottom:15px;font-size:13px}
+.receipt{border:1px dashed #65c5ff;padding:15px;margin-top:15px;line-height:1.9}
 </style>
 </head>
-
 <body>
-
 <header>
- <h2>GLOBAL BANKING</h2>
- <button class="support-logo" onclick="openSupport()">🎧 Customer Care</button>
+<h2>GLOBAL BANKING</h2>
+<p>Banking </p>
 </header>
 
-<div class="banner">
- GLOBAL BANKING
+<main>
+<div class="notice">— All balances and transactions. money  transferred.</div>
+
+<section id="auth">
+<div class="card" id="registerBox">
+<h3>Create Account</h3>
+<input id="fullName" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+<button onclick="registerUser()">Register</button>
+<p class="small">Already registered? <a onclick="showLogin()">Login here</a></p>
 </div>
 
-<div class="container">
-
-<!-- REGISTRATION -->
-<section id="register" class="card">
- <h3>Create Account</h3>
- <p class="small">enter your banking password or PIN.</p>
-
- <input id="fullName" placeholder="Full Name">
- <input id="email" type="email" placeholder="Email Address">
- <input id="password" type="password" placeholder=" Password">
- <input id="confirmPassword" type="password" placeholder="Confirm  Password">
- <input id="newPin" type="password" maxlength="4" inputmode="numeric" placeholder="4-digit  PIN">
-
- <button type="button" onclick="alert('Button is responding'); registerUser()">Create Account</button>
- <p class="small">Already registered? <a href="#" onclick="showLogin()">Login</a></p>
+<div class="card hidden" id="loginBox">
+<h3>Customer Login</h3>
+<input id="loginEmail" type="email" placeholder="Email Address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<p class="small"><a onclick="showRegister()">Create an account</a></p>
+</div>
 </section>
 
-<!-- LOGIN -->
-<section id="login" class="card hidden">
- <h3>Login</h3>
- <input id="loginEmail" type="email" placeholder="Email Address">
- <input id="loginPassword" type="password" placeholder=" Password">
- <button onclick="loginUser()">Login</button>
- <p class="small"><a href="#" onclick="showRegister()">Create a  account</a></p>
-</section>
-
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
-
- <div class="card">
-  <h3 id="welcome">Welcome</h3>
-  <p class="small">Your balance</p>
-  <div class="balance" id="balance">₦550,000.00</div>
-  
- </div>
-
- <div class="card">
-  <h3>Transfer</h3>
-  <input id="receiverName" placeholder="Receiver Name">
-  <input id="receiverAccount" placeholder="Receiver Account Number">
-  <input id="amount" type="number" placeholder="Amount">
-  <input id="transferPin" type="password" maxlength="4" inputmode="numeric" placeholder="4-digit  PIN">
-  <button onclick="makeTransfer()">Continue Transfer</button>
-  <p class="small" id="transferNote"></p>
- </div>
-
- <div class="card">
-  <h3>Transaction History</h3>
-  <div id="history">No transactions yet.</div>
- </div>
-
- <div class="card hidden" id="receipt">
-  <h3>TRANSACTION RECEIPT</h3>
-  <p><b>Sender:</b> <span id="rSender"></span></p>
-  <p><b>Receiver:</b> <span id="rReceiver"></span></p>
-  <p><b>Receiver Account:</b> <span id="rAccount"></span></p>
-  <p><b>Amount:</b> <span id="rAmount"></span></p>
-  <p><b>Date:</b> <span id="rDate"></span></p>
-  <p><b>Reference:</b> <span id="rReference"></span></p>
-  <p><b>Status:</b> <span id="rStatus"></span></p>
-  <button onclick="window.print()">Print  Receipt</button>
- </div>
-
- <button class="secondary" onclick="logout()">Logout</button>
-</section>
-
-<!-- CUSTOMER CARE -->
-<section id="support" class="card hidden">
- <h3>🎧  Customer Care</h3>
- <p class="small">Send a message to the local demo support inbox.</p>
- <div id="customerMessages"></div>
- <textarea id="supportMessage" placeholder="Type your message..." rows="3"></textarea>
- <button onclick="sendSupportMessage()">Send Message</button>
- <button class="secondary" onclick="closeSupport()">Back</button>
-</section>
-
-<!-- LOCAL DEMO ADMIN INBOX -->
-<section id="admin" class="card hidden">
- <h3>Support Inbox</h3>
- <p class="small">This is a local demonstration inbox, not a secure admin portal. Messages are visible only in this browser.</p>
- <div id="adminMessages"></div>
- <input id="replyText" placeholder="Type demo reply">
- <button onclick="replySupport()">Reply to Latest Message</button>
- <button class="secondary" onclick="closeAdmin()">Back</button>
-</section>
+<div class="card">
+<h3 id="welcome">Welcome</h3>
+<p>Account Balance</p>
+<div class="balance" id="balance">₦550,000.00</div>
+<p class="small">Balance</p>
+</div>
 
 <div class="card">
- <button class="secondary" onclick="openAdmin()">Open Local Support Inbox</button>
- <p class="small"> This button does not provide secure administrator access.</p>
+<h3> Transfer</h3>
+<input id="receiverName" placeholder="Receiver Name">
+<input id="receiverAccount" placeholder="Receiver Demo Account Number">
+<input id="amount" type="number" min="1" placeholder="Amount (₦)">
+<input id="transferPin" type="password" maxlength="4" placeholder="4-digit Demo PIN">
+<button onclick="transferMoney()">Make Transfer</button>
+<p class="small">Your PIN is created in this browser session: 1234</p>
 </div>
 
+<div class="card">
+<h3>Transaction Receipt</h3>
+<div id="receipt" class="receipt hidden"></div>
+<button class="secondary" onclick="printReceipt()">Print Receipt</button>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-  
+
+<div class="card">
+<h3>Transaction History</h3>
+<div id="history">No transactions yet.</div>
+</div>
+
+<button class="secondary" onclick="logoutUser()">Logout</button>
+</section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
-  authDomain: "global-banking-demo.firebaseapp.com",
-  projectId: "global-banking-demo",
-  storageBucket: "global-banking-demo.firebasestorage.app",
-  messagingSenderId: "564080115912",
-  appId: "1:564080115912:web:75ef04f7868f24f07c65fd",
-  measurementId: "G-WER4GENXEF"
+ apiKey: "AIzaSyC0FV2Co-Ix8fKMg9PuQqp5g1Xno3VOOAo",
+ authDomain: "global-banking-demo.firebaseapp.com",
+ projectId: "global-banking-demo",
+ storageBucket: "global-banking-demo.firebasestorage.app",
+ messagingSenderId: "564080115912",
+ appId: "1:564080115912:web:75ef04f7868f24f07c65fd",
+ measurementId: "G-WER4GENXEF"
 };
 
-firebase.initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-let user = null;
-let demoBalance = 550000;
-let transferCount = 0;
+let balance = 550000;
 let transactions = [];
-let supportMessages = [];
-let selectedMessage = -1;
+let currentName = "";
 
-function showLogin(){
- document.getElementById("register").classList.add("hidden");
- document.getElementById("login").classList.remove("hidden");
+const $ = id => document.getElementById(id);
+
+window.showLogin = () => {
+ $("registerBox").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+};
+window.showRegister = () => {
+ $("loginBox").classList.add("hidden");
+ $("registerBox").classList.remove("hidden");
+};
+
+window.registerUser = async () => {
+ const name = $("fullName").value.trim();
+ const email = $("email").value.trim();
+ const password = $("password").value;
+ const confirm = $("confirmPassword").value;
+
+ if (!name || !email || !password) return alert("Complete all fields.");
+ if (password !== confirm) return alert("Passwords do not match.");
+ if (password.length < 6) return alert("Password must contain at least 6 characters.");
+
+ try {
+  const credential = await createUserWithEmailAndPassword(auth,email,password);
+  currentName = name;
+  $("welcome").textContent = "Welcome " + name;
+  alert("account created successfully.");
+ } catch(error) {
+  alert(error.message);
+ }
+};
+
+window.loginUser = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+ } catch(error) {
+  alert(error.message);
+ }
+};
+
+onAuthStateChanged(auth, user => {
+ if(user) {
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent = "Welcome " + (currentName || user.email);
+  updateDisplay();
+ } else {
+  $("auth").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+ }
+});
+
+function updateDisplay() {
+ $("balance").textContent = "₦" + balance.toLocaleString("en-NG",{minimumFractionDigits:2});
+ $("history").innerHTML = transactions.length
+ ? transactions.map(t => `<p class="small">${t.date} — ${t.receiver} — ₦${t.amount.toLocaleString("en-NG")} — ${t.reference}</p>`).join("")
+ : "No transactions yet.";
 }
 
-function showRegister(){
- document.getElementById("login").classList.add("hidden");
- document.getElementById("register").classList.remove("hidden");
-}
+window.transferMoney = () => {
+ const receiver = $("receiverName").value.trim();
+ const account = $("receiverAccount").value.trim();
+ const amount = Number($("amount").value);
+ const pin = $("transferPin").value;
 
-function registerUser(){
- const name = document.getElementById("fullName").value.trim();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const confirm = document.getElementById("confirmPassword").value;
- const pin = document.getElementById("newPin").value;
+ if(!receiver || !account || !amount) return alert("Complete all transfer fields.");
+ if(!Number.isFinite(amount) || amount <= 0) return alert("Enter a valid amount.");
+ if(pin !== "1234") return alert("Incorrect demo PIN.");
+ if(amount > balance) return alert("Insufficient demo balance.");
 
- if(!name || !email || !password || !confirm || !pin){
-  alert("Please fill all fields.");
-  return;
- }
+ balance -= amount;
 
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  alert("Enter a valid email address.");
-  return;
- }
+ const reference = "DEMO" + Date.now();
+ const date = new Date().toLocaleString();
 
- if(password !== confirm){
-  alert("Passwords do not match.");
-  return;
- }
-
- if(!/^\d{4}$/.test(pin)){
-  alert("PIN must contain exactly 4 digits.");
-  return;
- }
-
- user = {name,email,pin};
- Balance = 550000;
- transferCount = 0;
- transactions = [];
-
- document.getElementById("register").classList.add("hidden");
- document.getElementById("login").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
-
- updateDashboard();
- alert("la account created successfully!");
-}
-
-function loginUser(){
- alert("This preview does not save accounts between sessions. Create a new  account to continue.");
-}
-
-function logout(){
- user = null;
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("register").classList.remove("hidden");
-}
-
-function updateDashboard(){
- document.getElementById("welcome").textContent = "Welcome " + user.name;
- document.getElementById("balance").textContent =
-  "₦" + demoBalance.toLocaleString("en-NG",{minimumFractionDigits:2});
- renderHistory();
-}
-
-function makeTransfer(){
- if(!user) return;
-
- const name = document.getElementById("receiverName").value.trim();
- const account = document.getElementById("receiverAccount").value.trim();
- const amount = Number(document.getElementById("amount").value);
- const pin = document.getElementById("transferPin").value;
-
- if(!name || !account || !amount || amount <= 0){
-  alert("Enter valid  transfer details.");
-  return;
- }
-
- if(pin !== user.pin){
-  alert("Incorrect  PIN.");
-  return;
- }
-
- if(amount > Balance){
-  alert("Insufficient balance.");
-  return;
- }
-
- transferCount++;
- const pending = transferCount === 3;
-
- if(!pending){
-  Balance -= amount;
- }
-
- const transaction = {
-  name,
-  account,
-  amount,
-  status: pending ? "PENDING REVIEW" : "COMPLETED ",
-  date: new Date().toLocaleString(),
-  reference: "-" + Date.now()
- };
-
+ const transaction = {receiver,account,amount,reference,date};
  transactions.unshift(transaction);
- updateDashboard();
- showReceipt(transaction);
 
- document.getElementById("transferNote").textContent =
-  pending
-  ? "Pending review. No payment has been made."
-  : " transaction completed. .";
+ $("receipt").classList.remove("hidden");
+ $("receipt").innerHTML = `
+ <h3>TRANSFER RECEIPT</h3>
+ <p><b>Status:</b> SUCCESS</p>
+ <p><b>Receiver:</b> ${escapeHTML(receiver)}</p>
+ <p><b>Receiver Account:</b> ${escapeHTML(account)}</p>
+ <p><b>Amount:</b> ₦${amount.toLocaleString("en-NG")}</p>
+ <p><b>Date:</b> ${date}</p>
+ <p><b>Reference:</b> ${reference}</p>
+ <p>transaction. transferred.</p>`;
 
- document.getElementById("receiverName").value = "";
- document.getElementById("receiverAccount").value = "";
- document.getElementById("amount").value = "";
- document.getElementById("transferPin").value = "";
+ updateDisplay();
+ $("amount").value = "";
+ $("transferPin").value = "";
+ alert("transfer completed.");
+};
+
+function escapeHTML(value) {
+ return value.replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function renderHistory(){
- const history = document.getElementById("history");
+window.printReceipt = () => {
+ const receipt = $("receipt");
+ if(receipt.classList.contains("hidden")) return alert("No receipt available.");
+ const w = window.open("","_blank");
+ if(!w) return alert("Allow popups to print your receipt.");
+ w.document.write("<html><body style='font-family:Arial;padding:20px'>" + receipt.innerHTML + "</body></html>");
+ w.document.close();
+ w.print();
+};
 
- if(!transactions.length){
-  history.textContent = "No transactions yet.";
-  return;
- }
+window.logoutUser = async () => {
+ await signOut(auth);
+};
 
- history.innerHTML = transactions.map((t,i)=>`
-  <div class="transaction">
-   <b>${escapeText(t.name)}</b><br>
-   Amount: ₦${t.amount.toLocaleString("en-NG")}<br>
-   Account: ${escapeText(t.account)}<br>
-   <span class="status ${t.status.includes("COMPLETED")?"done":""}">${t.status}</span><br>
-   <button onclick="showReceiptByIndex(${i})">View Receipt</button>
-  </div>
- `).join("");
-}
-
-function showReceipt(t){
- document.getElementById("receipt").classList.remove("hidden");
- document.getElementById("rSender").textContent = user.name;
- document.getElementById("rReceiver").textContent = t.name;
- document.getElementById("rAccount").textContent = t.account;
- document.getElementById("rAmount").textContent = "₦" + t.amount.toLocaleString("en-NG");
- document.getElementById("rDate").textContent = t.date;
- document.getElementById("rReference").textContent = t.reference;
- document.getElementById("rStatus").textContent = t.status;
-}
-
-function showReceiptByIndex(i){
- showReceipt(transactions[i]);
-}
-
-function openSupport(){
- document.getElementById("support").classList.remove("hidden");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("register").classList.add("hidden");
- document.getElementById("login").classList.add("hidden");
- renderCustomerMessages();
-}
-
-function closeSupport(){
- document.getElementById("support").classList.add("hidden");
-
- if(user){
-  document.getElementById("dashboard").classList.remove("hidden");
- }else{
-  document.getElementById("register").classList.remove("hidden");
- }
-}
-
-function sendSupportMessage(){
- const message = document.getElementById("supportMessage").value.trim();
-
- if(!message){
-  alert("Type a message first.");
-  return;
- }
-
- supportMessages.push({
-  message,
-  reply:"",
-  date:new Date().toLocaleString()
- });
-
- document.getElementById("supportMessage").value = "";
- renderCustomerMessages();
- alert(" message saved in this browser.");
-}
-
-function renderCustomerMessages(){
- const area = document.getElementById("customerMessages");
-
- area.innerHTML = supportMessages.map(m=>`
-  <div class="message">
-   <b>You:</b> ${escapeText(m.message)}
-   <hr>
-   <b> Support:</b> ${m.reply ? escapeText(m.reply) : "Awaiting reply"}
-  </div>
- `).join("") || "No messages yet.";
-}
-
-function openAdmin(){
- document.getElementById("admin").classList.remove("hidden");
- document.getElementById("support").classList.add("hidden");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("register").classList.add("hidden");
- document.getElementById("login").classList.add("hidden");
- renderAdminMessages();
-}
-
-function closeAdmin(){
- document.getElementById("admin").classList.add("hidden");
-
- if(user){
-  document.getElementById("dashboard").classList.remove("hidden");
- }else{
-  document.getElementById("register").classList.remove("hidden");
- }
-}
-
-function renderAdminMessages(){
- const area = document.getElementById("adminMessages");
-
- area.innerHTML = supportMessages.map((m,i)=>`
-  <div class="message">
-   <b>Message ${i+1}</b><br>
-   ${escapeText(m.message)}<br>
-   <b>Reply:</b> ${m.reply ? escapeText(m.reply) : "No reply yet"}
-   <button onclick="selectMessage(${i})">Select Message</button>
-  </div>
- `).join("") || "No messages received.";
-}
-
-function selectMessage(i){
- selectedMessage = i;
- alert("Message " + (i+1) + " selected.");
-}
-
-function replySupport(){
- const reply = document.getElementById("replyText").value.trim();
-
- if(selectedMessage < 0 || !supportMessages[selectedMessage]){
-  alert("Select a message first.");
-  return;
- }
-
- if(!reply){
-  alert("Type a reply first.");
-  return;
- }
-
- supportMessages[selectedMessage].reply = reply;
- document.getElementById("replyText").value = "";
- renderAdminMessages();
- alert(" reply saved.");
-}
-
-function escapeText(value){
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[char]));
- }
- </script>
+</script>
 </body>
 </html>
